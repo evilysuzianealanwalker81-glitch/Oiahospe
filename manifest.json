@@ -12,9 +12,9 @@
   "lang": "pt-BR",
   "icons": [
     {
-      "src": "icon-512x512.png",
+      "src": "icon-512x512.jpeg",
       "sizes": "512x512",
-      "type": "image/png",
+      "type": "image/jpeg",
       "purpose": "any maskable"
     }
   ]
