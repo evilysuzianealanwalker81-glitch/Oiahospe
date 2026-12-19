@@ -1,19 +1,5 @@
 <!DOCTYPE html>
 <html lang="pt-br"><head>
-<script>
-/* Limpeza única dos cadastros locais anteriores, sem apagar outras configurações. */
-(function () {
-  try {
-    var marca = 'oiahospe_limpeza_cadastros_20261020_v1';
-    if (localStorage.getItem(marca) === 'feito') return;
-    ['parceirosPendentes', 'estabelecimentosPublicos', 'parceirosReprovados',
-     'oiahospe_catalogo_aprovados_cache'].forEach(function (chave) {
-      localStorage.removeItem(chave);
-    });
-    localStorage.setItem(marca, 'feito');
-  } catch (erro) { console.warn('Não foi possível limpar os cadastros neste navegador.', erro); }
-})();
-</script>
 <meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><title>OiaHospe - Hotéis de Oiapoque</title><link rel="manifest" href="manifest.json"><meta content="yes" name="mobile-web-app-capable"/><meta content="telephone=no" name="format-detection"/><meta content="light" name="color-scheme"/><meta content="#004d2d" name="theme-color"/><link href="icon-192.svg" rel="icon" type="image/svg+xml"/><link href="icon-192.svg" rel="apple-touch-icon"/><meta content="yes" name="apple-mobile-web-app-capable"/><meta content="black-translucent" name="apple-mobile-web-app-status-bar-style"/><meta content="OiaHospe" name="apple-mobile-web-app-title"/>
 <script>
 // Storage à prova de falha: se localStorage/sessionStorage não estiver disponível, usa memória
@@ -1340,7 +1326,7 @@ a.oia-link-exclusao,a[href="oiahospe-exclusao-de-conta.html"]{display:block!impo
 a[href="oiahospe-exclusao-de-conta.html"]:focus-visible{outline:3px solid #257be4;outline-offset:3px}
 .oia-exclusao-url{display:block;overflow-wrap:anywhere;font-size:12px;color:#315c48;margin:0 0 14px}
 #menu-lateral a[href="oiahospe-exclusao-de-conta.html"]{font-size:15px;text-align:left}
-</style></head><body><div id="oia-erro-inicializacao" style="display:none;position:fixed;inset:0;z-index:999999;background:#fff;padding:24px;font-family:Arial,sans-serif;color:#222;overflow:auto"><h2 style="color:#17462c">OiaHospe</h2><p data-fr-static="Não foi possível iniciar o aplicativo." id="oia-erro-inicializacao-texto">Não foi possível iniciar o aplicativo.</p><button data-fr-static="Tentar novamente" onclick="location.reload()" style="padding:12px 16px;border:0;border-radius:10px;background:#17462c;color:#fff;font-weight:bold">Tentar novamente</button></div><header style="background:#1e4d2b;color:#fff;padding:12px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:100"><button aria-label="Abrir menu" id="menu-btn" onclick="abrirMenu()" style="background:none;border:none;color:#fff;font-size:22px;cursor:pointer;padding:0">☰</button><div style="display:flex;align-items:center;gap:8px;min-width:0"><b>OiaHospe</b><select aria-label="Idioma / Langue" id="seletor-idioma" onchange="mudarIdiomaApp(this.value)" style="border-radius:6px;padding:3px 6px;font-size:12px"><option value="pt-BR">PT</option><option value="fr-GF-local">FR</option></select><span id="info-perfil" style="font-size:12px"></span><button data-fr-static="Sair" id="btn-sair" onclick="sair()" style="display:none;background:#ff3b30;color:#fff;border:none;padding:6px 12px;border-radius:8px;font-size:12px;font-weight:bold;cursor:pointer;margin-left:4px;white-space:nowrap">Sair</button></div></header><div id="overlay-menu" onclick="fecharMenu()"></div><div id="menu-lateral"><span aria-label="Fechar menu" id="fechar-menu" onclick="fecharMenu()">✕</span><h3 data-i18n="areaRestrita">Área Restrita</h3><div class="oia-menu-admin"><p class="menu-info-label" data-fr-static="ACESSO ADMINISTRATIVO" style="margin-top:12px">ACESSO ADMINISTRATIVO</p><button class="btn-admin" data-i18n="administrador" onclick="abrirLoginAdminFirebase()">Administrador</button><div class="login-admin-menu" id="login-admin-menu" style="display:none;"><input autocomplete="current-password" id="input-senha-admin" onkeydown="if(event.key==='Enter') entrarAdminMenu()" placeholder="Digite a senha" type="password"/><button class="btn-admin-entrar" data-fr-static="Entrar" id="btn-entrar-admin-menu" onclick="entrarAdminMenu()">Entrar</button><p aria-live="polite" class="erro-admin-menu" id="erro-admin-menu"></p></div></div><nav aria-label="Menu do OiaHospe" class="oia-perfil-menu" id="oia-menu-perfil"><button data-i18n="queroSerParceiro" onclick="abrirCadastroParceiroPublico()" type="button">Quero ser parceiro</button><button data-i18n="contatarSuporteMenu" onclick="contatarSuporteWhatsApp()" type="button">Contatar suporte</button><p class="menu-info-label" data-i18n="infoGeraisLabel">INFORMAÇÕES GERAIS</p><button data-i18n="menuPoliticaPrivacidade" onclick="abrirPoliticaPrivacidade()" type="button">Política de Privacidade</button><button data-i18n="menuTermosUso" onclick="abrirTermosUso()" type="button">Termos de Uso</button><a href="https://oiahospesite.netlify.app/politica.html"
+</style></head><body><div id="oia-erro-inicializacao" style="display:none;position:fixed;inset:0;z-index:999999;background:#fff;padding:24px;font-family:Arial,sans-serif;color:#222;overflow:auto"><h2 style="color:#17462c">OiaHospe</h2><p data-fr-static="Não foi possível iniciar o aplicativo." id="oia-erro-inicializacao-texto">Não foi possível iniciar o aplicativo.</p><button data-fr-static="Tentar novamente" onclick="location.reload()" style="padding:12px 16px;border:0;border-radius:10px;background:#17462c;color:#fff;font-weight:bold">Tentar novamente</button></div><header style="background:#1e4d2b;color:#fff;padding:12px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:100"><button aria-label="Abrir menu" id="menu-btn" onclick="abrirMenu()" style="background:none;border:none;color:#fff;font-size:22px;cursor:pointer;padding:0">☰</button><div style="display:flex;align-items:center;gap:8px;min-width:0"><b>OiaHospe</b><select aria-label="Idioma / Langue" id="seletor-idioma" onchange="mudarIdiomaApp(this.value)" style="border-radius:6px;padding:3px 6px;font-size:12px"><option value="pt-BR">PT</option><option value="fr-GF-local">FR</option></select><span id="info-perfil" style="font-size:12px"></span><button data-fr-static="Sair" id="btn-sair" onclick="sair()" style="display:none;background:#ff3b30;color:#fff;border:none;padding:6px 12px;border-radius:8px;font-size:12px;font-weight:bold;cursor:pointer;margin-left:4px;white-space:nowrap">Sair</button></div></header><div id="overlay-menu" onclick="fecharMenu()"></div><div id="menu-lateral"><span aria-label="Fechar menu" id="fechar-menu" onclick="fecharMenu()">✕</span><h3 data-i18n="areaRestrita">Área Restrita</h3><div class="oia-menu-admin"><p class="menu-info-label" data-fr-static="ACESSO ADMINISTRATIVO" style="margin-top:12px">ACESSO ADMINISTRATIVO</p><button class="btn-admin" data-i18n="administrador" onclick="abrirLoginAdminFirebase()">Administrador</button><div class="login-admin-menu" id="login-admin-menu" style="display:none;"><input type="email" autocomplete="username" id="input-email-admin" placeholder="E-mail do administrador" aria-label="E-mail do administrador"/><input autocomplete="current-password" id="input-senha-admin" onkeydown="if(event.key==='Enter') entrarAdminMenu()" placeholder="Digite a senha" type="password"/><button class="btn-admin-entrar" data-fr-static="Entrar" id="btn-entrar-admin-menu" onclick="entrarAdminMenu()">Entrar</button><button type="button" class="btn-admin-entrar" onclick="oiaRecuperarSenhaAdmin()">Esqueci minha senha</button><p aria-live="polite" class="erro-admin-menu" id="erro-admin-menu"></p></div></div><nav aria-label="Menu do OiaHospe" class="oia-perfil-menu" id="oia-menu-perfil"><button data-i18n="queroSerParceiro" onclick="abrirCadastroParceiroPublico()" type="button">Quero ser parceiro</button><button data-i18n="contatarSuporteMenu" onclick="contatarSuporteWhatsApp()" type="button">Contatar suporte</button><p class="menu-info-label" data-i18n="infoGeraisLabel">INFORMAÇÕES GERAIS</p><button data-i18n="menuPoliticaPrivacidade" onclick="abrirPoliticaPrivacidade()" type="button">Política de Privacidade</button><button data-i18n="menuTermosUso" onclick="abrirTermosUso()" type="button">Termos de Uso</button><a href="https://oiahospesite.netlify.app/politica.html"
    target="_blank"
    rel="noopener noreferrer"
    onclick="window.open('https://oiahospesite.netlify.app/politica.html','_blank'); return false;"
@@ -1397,7 +1383,7 @@ a[href="oiahospe-exclusao-de-conta.html"]:focus-visible{outline:3px solid #257be
 <p>A equipe verificará a titularidade sem pedir senha e realizará a exclusão dos dados da conta e do estabelecimento no Firebase, exceto os dados cuja conservação seja legalmente obrigatória.</p>
 <p>O solicitante receberá confirmação por e-mail em até 15 dias.</p>
 <h3>7. Segurança</h3>
-<p>Adotamos medidas técnicas para proteger seus dados contra acessos não autorizados, usando autenticação e serviços seguros de armazenamento em nuvem.</p></div></div><div class="container"><div id="painel-proprietario"><h3 data-i18n="painelProprietarioTitulo">Painel do Proprietário</h3><p class="aviso-edicao-parceiro"><span data-i18n="avisoEdicaoParceiroParte1">Para atualizar seu anúncio, clique em</span><strong data-i18n="editarCard">Editar card</strong><span data-i18n="avisoEdicaoParceiroParte2">no seu hotel abaixo.</span></p><p data-i18n="clientesTrouxe">Clientes que o app te trouxe:</p><div class="contador-clientes" id="contador-clientes">0</div><ul class="lista-clientes" id="lista-clientes"></ul></div><div id="painel-analytics-parceiro"><h3 data-i18n="painelVisualizacoesTitulo">Painel de Visualizações</h3><p class="subtitulo" data-i18n="subtituloAnalytics">Dados dos últimos 30 dias</p><div class="grid-analytics"><div class="card-analytics"><strong id="analytics-fotos">0</strong><p data-i18n="cliquesFotos">pessoas clicaram nas fotos</p></div><div class="card-analytics"><strong id="analytics-reservas">0</strong><p data-i18n="cliquesReservar">pessoas clicaram no botão Reservar</p></div><div class="card-analytics"><strong id="analytics-ligacoes">0</strong><p data-i18n="cliquesLigar">pessoas clicaram no botão Ligar</p></div></div></div><button class="btn" data-i18n="cadastrarEmpresaBtn" id="btn-cadastrar-empresa" onclick="cadastrarEmpresa()" style="display:none; width:100%; margin-bottom:14px;">+ Cadastrar Empresa</button><div class="abas-categoria"><button class="aba-btn ativa" data-i18n="hoteis" id="aba-hotel" onclick="mudarAba('hotel')">Hotéis</button><button class="aba-btn" data-i18n="pousadas" id="aba-pousada" onclick="mudarAba('pousada')">Pousadas</button><button class="aba-btn" data-i18n="restaurantes" id="aba-restaurante" onclick="mudarAba('restaurante')">Restaurantes</button></div><div class="lista-hoteis" id="lista-hoteis"></div><div id="pagina-detalhes"><button id="btn-voltar-detalhes" onclick="fecharPaginaDetalhes()">← <span data-i18n="voltar">Voltar</span></button><img alt="Foto" id="detalhes-imagem-principal" src=""/><div id="detalhes-miniaturas"></div><div class="miolo-detalhes"><h3 id="detalhes-nome"></h3><p class="detalhes-endereco" id="detalhes-endereco"></p><p id="detalhes-desc"></p><p class="detalhes-horario" id="detalhes-horario"></p><div class="avaliacao-detalhes oia-avaliacoes" id="detalhes-avaliacao"><div class="oia-av-topo"><h4 id="resumo-avaliacoes-titulo">Resumo de avaliações</h4><button aria-controls="detalhes-distribuicao" aria-expanded="false" aria-label="Mostrar distribuição das avaliações" id="detalhes-abrir-distribuicao" onclick="alternarDistribuicaoOia()" type="button"><span>⌄</span></button></div><div class="oia-av-resumo"><strong id="detalhes-nota-media">—</strong><div aria-hidden="true" id="detalhes-estrelas-media"></div><small>(<span id="detalhes-total-avaliacoes">0</span>)</small></div><div class="oia-av-distribuicao" id="detalhes-distribuicao"><div class="oia-av-linha"><span>5</span><span class="oia-av-amarela">★</span><div class="oia-av-trilho"><div class="oia-av-barra" id="detalhes-barra5"></div></div><span id="detalhes-qtd5">0</span></div><div class="oia-av-linha"><span>4</span><span class="oia-av-amarela">★</span><div class="oia-av-trilho"><div class="oia-av-barra" id="detalhes-barra4"></div></div><span id="detalhes-qtd4">0</span></div><div class="oia-av-linha"><span>3</span><span class="oia-av-amarela">★</span><div class="oia-av-trilho"><div class="oia-av-barra" id="detalhes-barra3"></div></div><span id="detalhes-qtd3">0</span></div><div class="oia-av-linha"><span>2</span><span class="oia-av-amarela">★</span><div class="oia-av-trilho"><div class="oia-av-barra" id="detalhes-barra2"></div></div><span id="detalhes-qtd2">0</span></div><div class="oia-av-linha"><span>1</span><span class="oia-av-amarela">★</span><div class="oia-av-trilho"><div class="oia-av-barra" id="detalhes-barra1"></div></div><span id="detalhes-qtd1">0</span></div></div><div class="oia-av-minha"><h4 id="titulo-minha-avaliacao">Avalie este lugar</h4><div aria-label="Toque para avaliar" class="estrelas-avaliacao" id="detalhes-estrelas"></div><small class="texto-avaliacao" id="detalhes-texto-avaliacao"></small></div></div><div class="bloco-comodidades" id="bloco-comodidades-detalhes" style="display:none;"><h4 data-fr-static="O que este lugar oferece">O que este lugar oferece</h4><div class="grid-comodidades" id="detalhes-comodidades-lista"></div></div><div class="bloco-comodidades bloco-acessibilidade-cliente" id="bloco-acessibilidade-detalhes" style="display:none;"><h4 data-fr-static="Recursos de acessibilidade informados pelo local">Recursos de acessibilidade informados pelo local</h4><div class="grid-acessibilidade" id="detalhes-acessibilidade-lista"></div><p class="nota-acessibilidade">Informações fornecidas pelo local e podem variar conforme necessidade física, visual ou oculta. Confirme com o estabelecimento.</p></div><div class="bloco-cardapio" id="bloco-cardapio-detalhes" style="display:none;"><h4 data-i18n="cardapio">Cardápio</h4><ul id="detalhes-cardapio-lista"></ul></div><div class="acoes-detalhes"><button aria-label="Reservar no WhatsApp" class="btn btn-contato" data-i18n-aria="reservarWhatsappAria" id="btn-detalhes-whatsapp" onclick="abrirContatoReserva(idDetalhesAberto)"><svg aria-hidden="true" class="icone-whatsapp" viewbox="0 0 24 24"><path d="M12.04 2.03c-5.46 0-9.9 4.44-9.9 9.9 0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.9-4.44 9.9-9.9s-4.44-9.9-9.9-9.9zm5.8 14.16c-.24.68-1.4 1.3-1.93 1.34-.5.05-.94.24-3.2-.67-2.7-1.08-4.42-3.85-4.55-4.03-.13-.18-1.08-1.44-1.08-2.75 0-1.3.68-1.94.93-2.2.24-.26.53-.32.7-.32.18 0 .35 0 .5.01.17.01.38-.06.6.45.24.56.79 1.94.86 2.08.07.14.11.31.02.5-.09.18-.14.3-.27.46-.14.16-.29.36-.41.48-.14.14-.28.29-.12.57.16.28.7 1.16 1.51 1.88 1.04.93 1.92 1.22 2.2 1.36.28.14.44.12.6-.07.17-.19.71-.83.9-1.11.19-.28.38-.24.63-.14.26.09 1.62.77 1.9.91.28.14.46.21.53.33.07.12.07.68-.17 1.35z"></path></svg><span data-i18n="reservar">Reservar</span></button></div></div></div><div id="detalhes-comodidades-detalhadas"></div><p class="valor-destaque" id="detalhes-valor"></p></div><div id="overlay-editar" onclick="fecharModalEditar()"></div><div id="modal-editar"><h3 data-i18n="editarHotelTitulo" id="modal-editar-titulo">Editar Hotel</h3><label data-i18n="fotoHotel" for="input-imagem">Fotos do hotel (máx. 6)</label><div class="editor-fotos-grid" id="editor-fotos-grid"></div><img alt="Prévia da imagem" id="preview-imagem" src="" style="display:none;"/><input accept="image/*" id="input-imagem" multiple="" onchange="preverImagem(event)" type="file"/><small class="contador-fotos-editor" data-fr-static="0 / 6 fotos" id="contador-fotos-editor">0 / 6 fotos</small><label data-i18n="categoriaLabel" for="input-categoria" id="label-categoria" style="display:none;">Categoria</label><select id="input-categoria" onchange="alternarEditorCardapio(this.value)" style="display:none; width:100%; padding:8px; border:1px solid #ccc; border-radius:6px; font-family:var(--fonte); font-size:0.95rem;"><option data-i18n="optHotel" value="hotel">Hotel</option><option data-i18n="optPousada" value="pousada">Pousada</option><option data-i18n="optRestaurante" value="restaurante">Restaurante</option></select><label data-i18n="nomeLabel" for="input-nome">Nome</label><input id="input-nome" type="text"/><label data-i18n="descricaoLabel" for="input-desc">Descrição</label><textarea id="input-desc"></textarea><fieldset class="editor-comodidades"><legend data-fr-static="Comodidades">Comodidades</legend><p data-fr-static="Marque somente o que este hotel realmente oferece:">Marque somente o que este hotel realmente oferece:</p><div id="editor-comodidades-lista"></div></fieldset><fieldset class="editor-comodidades"><legend data-fr-static="Recursos de Acessibilidade">Recursos de Acessibilidade</legend><p data-fr-static="Marque apenas o que funciona sem barreiras. Se tem rampa mas tem degraus no caminho, NÃO marque.">Marque apenas o que funciona sem barreiras. Se tem rampa mas tem degraus no caminho, NÃO marque.</p><div id="editor-acessibilidade-lista"></div></fieldset><fieldset class="editor-cardapio" id="editor-cardapio" style="display:none;"><legend data-i18n="cardapioEditorTitulo">Editar cardápio</legend><p data-i18n="cardapioEditorAjuda">Digite um item por linha. Exemplo: Peixe frito — R$ 35</p><textarea id="input-cardapio" rows="6"></textarea></fieldset><label data-i18n="precoLabel" for="input-preco">Preço</label><input id="input-preco" type="text"/><label data-i18n="horarioFuncionamentoLabel" for="input-horario">Horário de funcionamento</label><input data-i18n-placeholder="horarioFuncionamentoPlaceholder" id="input-horario" placeholder="Ex.: Todos os dias, das 08h às 22h" type="text"/><label data-i18n="whatsappLabel" for="input-whatsapp">WhatsApp (com DDD, ex: 96912345678)</label><input id="input-whatsapp" type="text"/><label data-i18n="emailResponsavel" for="input-dono" id="label-dono" style="display:none;">Email do responsável (dono)</label><input data-i18n-placeholder="emailPlaceholder" id="input-dono" placeholder="email@exemplo.com" style="display:none;" type="text"/><div class="modal-acoes"><button class="btn-cancelar-modal" data-i18n="cancelar" onclick="fecharModalEditar()">Cancelar</button><button class="btn-salvar-modal" data-i18n="salvar" onclick="salvarEdicaoModal()">Salvar</button></div></div><div id="overlay-confirmacao" onclick="cancelarExclusao()"></div><div aria-labelledby="titulo-confirmacao" aria-modal="true" id="modal-confirmacao" role="dialog"><h3 data-fr-static="Confirmar exclusão" id="titulo-confirmacao">Confirmar exclusão</h3><p data-fr-static="Certeza que deseja deletar essa empresa?">Certeza que deseja deletar essa empresa?</p><div class="modal-acoes"><button class="btn-confirmar-exclusao" data-fr-static="Sim, deletar" onclick="confirmarExclusao()" type="button">Sim, deletar</button><button class="btn-cancelar-modal" data-fr-static="Cancelar" onclick="cancelarExclusao()" type="button">Cancelar</button></div></div><button aria-label="Abrir menu de acessibilidade" data-i18n-aria="abrirMenuAcessAria" id="acessibilidade" onclick="toggleMenuAcess()"><svg fill="none" height="28" viewbox="0 0 24 24" width="28" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="6" fill="white" r="2.4"></circle><path d="M12 9 C9.5 9 4 10 4 12.2 C4 13.1 4.7 13.7 5.6 13.5 L10.2 12.5 L9 20.5 C8.85 21.35 9.9 21.85 10.45 21.15 L12 18.5 L13.55 21.15 C14.1 21.85 15.15 21.35 15 20.5 L13.8 12.5 L18.4 13.5 C19.3 13.7 20 13.1 20 12.2 C20 10 14.5 9 12 9 Z" fill="white"></path></svg></button><div class="menu-acess" id="menu-acess"><b data-i18n="escolhaSeuModo">Escolha seu modo:</b><button class="btn-padrao" data-i18n="padrao" onclick="mudarModo('padrao')">Padrão</button><button class="btn-sensorial" data-i18n="modoSensorial" onclick="mudarModo('sensorial')">Modo Sensorial</button><button class="btn-foco" data-i18n="modoFoco" onclick="mudarModo('foco')">Modo Foco</button><button class="btn-leitura" data-i18n="leituraFacil" onclick="mudarModo('leitura')">Leitura Fácil</button><button class="btn-cores" data-i18n="coresAjustadas" onclick="mudarModo('cores')">Cores Ajustadas</button><button class="btn-navegacao" data-i18n="navegacaoAcessivel" onclick="mudarModo('navegacao')">Navegação Acessível</button></div>
+<p>Adotamos medidas técnicas para proteger seus dados contra acessos não autorizados, usando autenticação e serviços seguros de armazenamento em nuvem.</p></div></div><div class="container"><div id="painel-proprietario"><h3 data-i18n="painelProprietarioTitulo">Painel do Proprietário</h3><p class="aviso-edicao-parceiro"><span data-i18n="avisoEdicaoParceiroParte1">Para atualizar seu anúncio, clique em</span><strong data-i18n="editarCard">Editar card</strong><span data-i18n="avisoEdicaoParceiroParte2">no seu hotel abaixo.</span></p><p data-i18n="clientesTrouxe">Clientes que o app te trouxe:</p><div class="contador-clientes" id="contador-clientes">0</div><ul class="lista-clientes" id="lista-clientes"></ul></div><div id="painel-analytics-parceiro"><h3 data-i18n="painelVisualizacoesTitulo">Painel de Visualizações</h3><p class="subtitulo" data-i18n="subtituloAnalytics">Dados dos últimos 30 dias</p><div class="grid-analytics"><div class="card-analytics"><strong id="analytics-fotos">0</strong><p data-i18n="cliquesFotos">pessoas clicaram nas fotos</p></div><div class="card-analytics"><strong id="analytics-reservas">0</strong><p data-i18n="cliquesReservar">pessoas clicaram no botão Reservar</p></div><div class="card-analytics"><strong id="analytics-ligacoes">0</strong><p data-i18n="cliquesLigar">pessoas clicaram no botão Ligar</p></div></div></div><button class="btn" data-i18n="cadastrarEmpresaBtn" id="btn-cadastrar-empresa" onclick="cadastrarEmpresa()" style="display:none; width:100%; margin-bottom:14px;">+ Cadastrar Empresa</button><div class="abas-categoria"><button class="aba-btn ativa" data-i18n="hoteis" id="aba-hotel" onclick="mudarAba('hotel')">Hotéis</button><button class="aba-btn" data-i18n="pousadas" id="aba-pousada" onclick="mudarAba('pousada')">Pousadas</button><button class="aba-btn" data-i18n="restaurantes" id="aba-restaurante" onclick="mudarAba('restaurante')">Restaurantes</button></div><div class="lista-hoteis" id="lista-hoteis"></div><div id="pagina-detalhes"><button id="btn-voltar-detalhes" onclick="fecharPaginaDetalhes()">← <span data-i18n="voltar">Voltar</span></button><img alt="Foto" id="detalhes-imagem-principal" src=""/><div id="detalhes-miniaturas"></div><div class="miolo-detalhes"><h3 id="detalhes-nome"></h3><p class="detalhes-endereco" id="detalhes-endereco"></p><p id="detalhes-desc"></p><p class="detalhes-horario" id="detalhes-horario"></p><div class="avaliacao-detalhes oia-avaliacoes" id="detalhes-avaliacao"><div class="oia-av-topo"><h4 id="resumo-avaliacoes-titulo">Resumo de avaliações</h4><button aria-controls="detalhes-distribuicao" aria-expanded="false" aria-label="Mostrar distribuição das avaliações" id="detalhes-abrir-distribuicao" onclick="alternarDistribuicaoOia()" type="button"><span>⌄</span></button></div><div class="oia-av-resumo"><strong id="detalhes-nota-media">—</strong><div aria-hidden="true" id="detalhes-estrelas-media"></div><small>(<span id="detalhes-total-avaliacoes">0</span>)</small></div><div class="oia-av-distribuicao" id="detalhes-distribuicao"><div class="oia-av-linha"><span>5</span><span class="oia-av-amarela">★</span><div class="oia-av-trilho"><div class="oia-av-barra" id="detalhes-barra5"></div></div><span id="detalhes-qtd5">0</span></div><div class="oia-av-linha"><span>4</span><span class="oia-av-amarela">★</span><div class="oia-av-trilho"><div class="oia-av-barra" id="detalhes-barra4"></div></div><span id="detalhes-qtd4">0</span></div><div class="oia-av-linha"><span>3</span><span class="oia-av-amarela">★</span><div class="oia-av-trilho"><div class="oia-av-barra" id="detalhes-barra3"></div></div><span id="detalhes-qtd3">0</span></div><div class="oia-av-linha"><span>2</span><span class="oia-av-amarela">★</span><div class="oia-av-trilho"><div class="oia-av-barra" id="detalhes-barra2"></div></div><span id="detalhes-qtd2">0</span></div><div class="oia-av-linha"><span>1</span><span class="oia-av-amarela">★</span><div class="oia-av-trilho"><div class="oia-av-barra" id="detalhes-barra1"></div></div><span id="detalhes-qtd1">0</span></div></div><div class="oia-av-minha"><h4 id="titulo-minha-avaliacao">Avalie este lugar</h4><div aria-label="Toque para avaliar" class="estrelas-avaliacao" id="detalhes-estrelas"></div><small class="texto-avaliacao" id="detalhes-texto-avaliacao"></small></div></div><div class="bloco-comodidades" id="bloco-comodidades-detalhes" style="display:none;"><h4 data-fr-static="O que este lugar oferece">O que este lugar oferece</h4><div class="grid-comodidades" id="detalhes-comodidades-lista"></div></div><div class="bloco-comodidades bloco-acessibilidade-cliente" id="bloco-acessibilidade-detalhes" style="display:none;"><h4 data-fr-static="Recursos de acessibilidade informados pelo local">Recursos de acessibilidade informados pelo local</h4><div class="grid-acessibilidade" id="detalhes-acessibilidade-lista"></div><p class="nota-acessibilidade">Informações fornecidas pelo local e podem variar conforme necessidade física, visual ou oculta. Confirme com o estabelecimento.</p></div><div class="bloco-cardapio" id="bloco-cardapio-detalhes" style="display:none;"><h4 data-i18n="cardapio">Cardápio</h4><ul id="detalhes-cardapio-lista"></ul></div><div class="acoes-detalhes"><button aria-label="Reservar no WhatsApp" class="btn btn-contato" data-i18n-aria="reservarWhatsappAria" id="btn-detalhes-whatsapp" onclick="abrirContatoReserva(idDetalhesAberto)"><svg aria-hidden="true" class="icone-whatsapp" viewbox="0 0 24 24"><path d="M12.04 2.03c-5.46 0-9.9 4.44-9.9 9.9 0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.9-4.44 9.9-9.9s-4.44-9.9-9.9-9.9zm5.8 14.16c-.24.68-1.4 1.3-1.93 1.34-.5.05-.94.24-3.2-.67-2.7-1.08-4.42-3.85-4.55-4.03-.13-.18-1.08-1.44-1.08-2.75 0-1.3.68-1.94.93-2.2.24-.26.53-.32.7-.32.18 0 .35 0 .5.01.17.01.38-.06.6.45.24.56.79 1.94.86 2.08.07.14.11.31.02.5-.09.18-.14.3-.27.46-.14.16-.29.36-.41.48-.14.14-.28.29-.12.57.16.28.7 1.16 1.51 1.88 1.04.93 1.92 1.22 2.2 1.36.28.14.44.12.6-.07.17-.19.71-.83.9-1.11.19-.28.38-.24.63-.14.26.09 1.62.77 1.9.91.28.14.46.21.53.33.07.12.07.68-.17 1.35z"></path></svg><span data-i18n="reservar">Reservar</span></button></div></div></div><div id="detalhes-comodidades-detalhadas"></div><p class="valor-destaque" id="detalhes-valor"></p></div><div id="overlay-editar" onclick="fecharModalEditar()"></div><div id="modal-editar"><h3 data-i18n="editarHotelTitulo" id="modal-editar-titulo">Editar Hotel</h3><label data-i18n="fotoHotel" for="input-imagem">Fotos do hotel (máx. 6)</label><div class="editor-fotos-grid" id="editor-fotos-grid"></div><img alt="Prévia da imagem" id="preview-imagem" src="" style="display:none;"/><input accept="image/*" id="input-imagem" multiple="" onchange="preverImagem(event)" type="file"/><small class="contador-fotos-editor" data-fr-static="0 / 6 fotos" id="contador-fotos-editor">0 / 6 fotos</small><label data-i18n="categoriaLabel" for="input-categoria" id="label-categoria" style="display:none;">Categoria</label><select id="input-categoria" onchange="alternarEditorCardapio(this.value)" style="display:none; width:100%; padding:8px; border:1px solid #ccc; border-radius:6px; font-family:var(--fonte); font-size:0.95rem;"><option data-i18n="optHotel" value="hotel">Hotel</option><option data-i18n="optPousada" value="pousada">Pousada</option><option data-i18n="optRestaurante" value="restaurante">Restaurante</option></select><label data-i18n="nomeLabel" for="input-nome">Nome</label><input id="input-nome" type="text"/><label data-i18n="descricaoLabel" for="input-desc">Descrição</label><textarea id="input-desc"></textarea><fieldset class="editor-comodidades"><legend data-fr-static="Comodidades">Comodidades</legend><p data-fr-static="Marque somente o que este hotel realmente oferece:">Marque somente o que este hotel realmente oferece:</p><div id="editor-comodidades-lista"></div></fieldset><fieldset class="editor-comodidades"><legend data-fr-static="Recursos de Acessibilidade">Recursos de Acessibilidade</legend><p data-fr-static="Marque apenas o que funciona sem barreiras. Se tem rampa mas tem degraus no caminho, NÃO marque.">Marque apenas o que funciona sem barreiras. Se tem rampa mas tem degraus no caminho, NÃO marque.</p><div id="editor-acessibilidade-lista"></div></fieldset><fieldset class="editor-cardapio" id="editor-cardapio" style="display:none;"><legend data-i18n="cardapioEditorTitulo">Editar cardápio</legend><p data-i18n="cardapioEditorAjuda">Digite um item por linha. Exemplo: Peixe frito — R$ 35</p><textarea id="input-cardapio" rows="6"></textarea></fieldset><label data-i18n="precoLabel" for="input-preco">Preço</label><input id="input-preco" type="text"/><label data-i18n="horarioFuncionamentoLabel" for="input-horario">Horário de funcionamento</label><input data-i18n-placeholder="horarioFuncionamentoPlaceholder" id="input-horario" placeholder="Ex.: Todos os dias, das 08h às 22h" type="text"/><label data-i18n="whatsappLabel" for="input-whatsapp">WhatsApp (com DDD, ex: 96912345678)</label><input id="input-whatsapp" type="text"/><label for="input-endereco-admin">Endereço</label><input id="input-endereco-admin" type="text"/><label data-i18n="emailResponsavel" for="input-dono" id="label-dono" style="display:none;">E-mail de contato do responsável (não vincula acesso)</label><input data-i18n-placeholder="emailPlaceholder" id="input-dono" placeholder="email@exemplo.com" style="display:none;" type="text"/><div class="modal-acoes"><button class="btn-cancelar-modal" data-i18n="cancelar" onclick="fecharModalEditar()">Cancelar</button><button class="btn-salvar-modal" data-i18n="salvar" onclick="salvarEdicaoModal()">Salvar</button></div></div><div id="overlay-confirmacao" onclick="cancelarExclusao()"></div><div aria-labelledby="titulo-confirmacao" aria-modal="true" id="modal-confirmacao" role="dialog"><h3 data-fr-static="Confirmar exclusão" id="titulo-confirmacao">Confirmar exclusão</h3><p data-fr-static="Certeza que deseja deletar essa empresa?">Certeza que deseja deletar essa empresa?</p><div class="modal-acoes"><button class="btn-confirmar-exclusao" data-fr-static="Sim, deletar" onclick="confirmarExclusao()" type="button">Sim, deletar</button><button class="btn-cancelar-modal" data-fr-static="Cancelar" onclick="cancelarExclusao()" type="button">Cancelar</button></div></div><button aria-label="Abrir menu de acessibilidade" data-i18n-aria="abrirMenuAcessAria" id="acessibilidade" onclick="toggleMenuAcess()"><svg fill="none" height="28" viewbox="0 0 24 24" width="28" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="6" fill="white" r="2.4"></circle><path d="M12 9 C9.5 9 4 10 4 12.2 C4 13.1 4.7 13.7 5.6 13.5 L10.2 12.5 L9 20.5 C8.85 21.35 9.9 21.85 10.45 21.15 L12 18.5 L13.55 21.15 C14.1 21.85 15.15 21.35 15 20.5 L13.8 12.5 L18.4 13.5 C19.3 13.7 20 13.1 20 12.2 C20 10 14.5 9 12 9 Z" fill="white"></path></svg></button><div class="menu-acess" id="menu-acess"><b data-i18n="escolhaSeuModo">Escolha seu modo:</b><button class="btn-padrao" data-i18n="padrao" onclick="mudarModo('padrao')">Padrão</button><button class="btn-sensorial" data-i18n="modoSensorial" onclick="mudarModo('sensorial')">Modo Sensorial</button><button class="btn-foco" data-i18n="modoFoco" onclick="mudarModo('foco')">Modo Foco</button><button class="btn-leitura" data-i18n="leituraFacil" onclick="mudarModo('leitura')">Leitura Fácil</button><button class="btn-cores" data-i18n="coresAjustadas" onclick="mudarModo('cores')">Cores Ajustadas</button><button class="btn-navegacao" data-i18n="navegacaoAcessivel" onclick="mudarModo('navegacao')">Navegação Acessível</button></div>
 <script>
 // ============================================================
 // I18N - TRADUÇÃO DO APP (Português + Francês da Guiana - info.)
@@ -2102,14 +2088,14 @@ let bancoAvaliacoes = {
   ...(avaliacoesPersistidas && typeof avaliacoesPersistidas === 'object' ? avaliacoesPersistidas : {})
 };
 
-let perfilAtual = localStorage.getItem('perfil') || null;
-let emailLogado = localStorage.getItem('email') || '';
+let perfilAtual = null;
+let emailLogado = '';
 let idExclusaoPendente = null;
 
 // Remove qualquer sessão administrativa do sistema antigo.
 // A administração agora depende exclusivamente do Firebase Authentication
 // e da existência do UID do usuário na coleção protegida "admins".
-if (perfilAtual === 'administrador') {
+if (['administrador','admin-parceiro'].includes(localStorage.getItem('perfil'))) {
   perfilAtual = null;
   emailLogado = '';
   localStorage.removeItem('perfil');
@@ -2117,8 +2103,48 @@ if (perfilAtual === 'administrador') {
   
 }
 
-// As edições alteram a lista em memória; o catálogo não usa localStorage.
-function salvarHoteis() {}
+// Os exemplos do HTML e cadastros locais são preservados para recuperação manual.
+const oiaExemplosLegados=hoteis.slice();
+hoteis=[];
+let oiaEstadoCatalogo='carregando';
+let oiaPublicoParar=null, oiaPublicoIniciando=null;
+const oiaIdsPorDoc=new Map(), oiaDocsPorId=new Map();
+let oiaAdminDados=[], oiaAdminParar=null, oiaAdminUid=null, oiaAdminIniciando=null;
+let oiaEditorRegistro=null, oiaEditorOcupado=false, oiaEditorAcessInicial='', oiaEditorComodInicial='', oiaEditorFotosInicial='[]', oiaCardapioEditavel=false, oiaCardapioInicial='[]';
+function oiaIdPublico(docId) {
+  docId=String(docId);
+  if(oiaIdsPorDoc.has(docId))return oiaIdsPorDoc.get(docId);
+  let hash=2166136261;
+  for(let i=0;i<docId.length;i++)hash=Math.imul(hash^docId.charCodeAt(i),16777619);
+  let id=1000000000+(hash>>>0);
+  while(oiaDocsPorId.has(id)&&oiaDocsPorId.get(id)!==docId)id++;
+  oiaIdsPorDoc.set(docId,id);oiaDocsPorId.set(id,docId);return id;
+}
+function oiaTextoPublico(v){return limparTextoParceiro(v).replace(/'/g,'’').replace(/&/g,'＆').replace(/[\\\r\n]/g,' ');}
+function oiaListaTextos(v){return (Array.isArray(v)?v:typeof v==='string'&&v?[v]:[]).filter(x=>typeof x==='string').map(oiaTextoPublico);}
+function oiaConverterPublico(e){
+  const fotos=(Array.isArray(e.fotos)?e.fotos:[]).filter(f=>fotoValida(f)&&!/["'<>\s]/.test(f)).slice(0,6);
+  const comod=oiaListaTextos(e.comodidades);
+  return {id:oiaIdPublico(e.id),empresaId:e.id,status:e.status,
+    nome:oiaTextoPublico(e.nome),descricao:oiaTextoPublico(e.descricao),
+    acessibilidade:oiaListaTextos(e.acessibilidade).join('; ')||'Sem informação cadastrada',
+    preco:oiaTextoPublico(e.preco),horarioFuncionamento:oiaTextoPublico(e.horario_funcionamento||e.horarioFuncionamento),
+    telefone:limparTelefoneParceiro(e.telefone),whatsapp:limparTelefoneParceiro(e.whatsapp),
+    endereco:oiaTextoPublico(e.endereco),dono:'',imagem:fotos[0]||'',galeria:fotos,
+    categoria:categoriaFormulario(e.categoria||e.tipo),comodidades:comod,comodidadesDetalhadas:comod.slice(),
+    cardapio:oiaListaTextos(e.cardapio).length?oiaListaTextos(e.cardapio):normalizarCardapioEmpresa(e.cardapio).map(p=>({...p,nome:oiaTextoPublico(p.nome),descricao:oiaTextoPublico(p.descricao),preco:p.preco,foto:fotoValida(p.foto)&&!/["'<>\s]/.test(p.foto)?p.foto:''}))};
+}
+async function oiaAdminBackend(){
+  const fb=await obterBackendParceiro();
+  if(!fb||!await usuarioEhAdminFirebase(fb))throw new Error('Entre com sua conta de administrador do Firebase.');
+  return fb;
+}
+function oiaPararAdmin(){
+  if(oiaAdminParar)oiaAdminParar();
+  oiaAdminParar=null;oiaAdminUid=null;oiaAdminDados=[];adminPendentesAtuais=[];
+  if(typeof oiaPararRevisoes==='function'){oiaPararRevisoes();oiaPararRevisoes=null;}
+}
+function salvarHoteis() { console.warn('O catálogo usa o Firestore; alterações locais não são publicadas.'); }
 function salvarClientes() { localStorage.setItem('clientesPorDono', JSON.stringify(clientesPorDono)); }
 function salvarAnalytics() { localStorage.setItem('analyticsPorDono', JSON.stringify(analyticsPorDono)); }
 function salvarAvaliacoes() { localStorage.setItem('avaliacoesOiaHospe', JSON.stringify(bancoAvaliacoes)); }
@@ -2335,7 +2361,10 @@ function criarCamadaCompatFirebase(firebase) {
       return origem.collection(nome).doc(id);
     },
 
-    getDoc: ref => ref.get(),
+    getDoc: async ref => {
+      const snap=await ref.get();
+      return {id:snap.id, data:()=>snap.data(), exists:()=>snap.exists, ref:snap.ref};
+    },
     getDocs: ref => ref.get(),
     addDoc: (ref, dados) => ref.add(dados),
     updateDoc: (ref, dados) => ref.update(dados),
@@ -2360,7 +2389,7 @@ function criarCamadaCompatFirebase(firebase) {
     },
 
     onSnapshot: (ref, proximo, erro) =>
-      ref.onSnapshot(proximo, erro),
+      ref.onSnapshot({includeMetadataChanges:true},proximo,erro),
 
     writeBatch: (_db) => _db.batch()
   };
@@ -2478,22 +2507,19 @@ function avisarBackendNaoConfigurado(elemento) {
 // cria/atualiza catalogo/{uid} -> parceiro aprovado edita somente a própria empresa.
 // A coleção "empresas" é privada; a coleção "catalogo" contém apenas dados públicos.
 const EMAIL_ADMIN_PARCEIROS = "adm@oiahospe.com";
-const SENHA_ADMIN_LOCAL = "Oiahospe2026@";
-
-// O HTML não contém nem compara a senha do administrador.
-// A senha digitada é validada diretamente pelo Firebase Authentication.
-// A autorização administrativa exige a conta oficial com e-mail verificado.
+// A autorização administrativa é verificada no Firebase, nunca por senha no HTML.
 async function usuarioEhAdminFirebase(fb) {
   if (!fb) return false;
   await fb.auth.authStateReady();
-  const usuario = fb.auth.currentUser;
-  if (!usuario || !usuario.email) return false;
-
-  try { await usuario.reload(); } catch (e) {}
-
-  return (
-    usuario.email.toLowerCase() === EMAIL_ADMIN_PARCEIROS.toLowerCase()
-  );
+  const usuario=fb.auth.currentUser;
+  if(!usuario) return false;
+  try {
+    const snap=await fb.dbLib.getDoc(fb.dbLib.doc(fb.db,'admins',usuario.uid));
+    return snap.exists();
+  } catch(e) {
+    console.warn('Não foi possível verificar a permissão administrativa:',e.code||'erro');
+    return false;
+  }
 }
 const ROTULO_CATEGORIA = { hotel: 'Hotel', pousada: 'Pousada', restaurante: 'Restaurante' };
 const CHAVES_ACESSIBILIDADE = ['entrada-rampa', 'banheiro-adaptado', 'corredores-amplos', 'piso-tatil-braile', 'libras', 'ambiente-tranquilo'];
@@ -2799,6 +2825,7 @@ async function aplicarRota() {
   if (rota === '/parceiro/dashboard') return abrirRotaDashboard();
   atualizarVisibilidadeBotaoSair();
   if (telaParceiroAtual === 'hotel' || telaParceiroAtual === 'admin') fecharAreaParceiro();
+  if(['administrador','admin-parceiro','parceiro'].includes(perfilAtual)){oiaPararAdmin();perfilAtual=null;emailLogado='';carregarApp();}
 }
 
 // ----- login (/parceiro/login) -----
@@ -3166,31 +3193,18 @@ async function escolherFotosCadastro(evento) {
 // "aprovado" no banco. Isso é checado toda vez que a página carrega,
 // então não dá pra "forjar" acesso de editor só mexendo no localStorage.
 async function sincronizarSessaoParceiro() {
-  const fb = await obterBackendParceiro();
-  if (!fb) return false;
-  const perfil = await resolverPerfilSessao();
-  if (perfil.tipo === 'admin') {
-    perfilAtual = 'admin-parceiro';
-    emailLogado = perfil.email;
-    return true;
+  const fb=await obterBackendParceiro();
+  if(!fb)return false;
+  await fb.auth.authStateReady();
+  const usuario=fb.auth.currentUser;
+  if(!usuario){perfilAtual=null;emailLogado='';return false;}
+  if(rotaAtual()==='/admin'&&await usuarioEhAdminFirebase(fb)){
+    perfilAtual='admin-parceiro';emailLogado=usuario.email||'';return true;
   }
-  if (perfil.tipo === 'parceiro') {
-    ativarPerfilParceiro(perfil.empresa);
-    return true;
+  if(rotaAtual()==='/parceiro/dashboard'){
+    perfilAtual='parceiro';emailLogado=usuario.email||'';return true;
   }
-  if (perfil.tipo === 'erro') return false;
-
-  // Pendente / rejeitado / sem cadastro não recebe acesso ao modo de edição.
-  if (perfil.tipo !== 'anon') {
-    try { await fb.authLib.signOut(fb.auth); } catch (e) {}
-  }
-  if (perfilAtual === 'parceiro') {
-    perfilAtual = null;
-    emailLogado = '';
-    localStorage.removeItem('perfil');
-    localStorage.removeItem('email');
-  }
-  return false;
+  perfilAtual=null;emailLogado='';return false;
 }
 
 // Observador da sessão: só inicia automaticamente quando o app está
@@ -3199,9 +3213,8 @@ function ativarObservadorSessaoParceiro() {
   obterBackendParceiro().then(fb => {
     if (!fb) return;
     fb.authLib.onAuthStateChanged(fb.auth, usuario => {
-      if (!usuario && perfilAtual === 'parceiro') {
-        sair();
-      }
+      if(!usuario&&['admin-parceiro','administrador'].includes(perfilAtual)){sairAdminParaPrincipal();}
+      else if (!usuario && perfilAtual === 'parceiro') {perfilAtual=null;emailLogado='';carregarApp();}
     });
   }).catch(() => {});
 }
@@ -3232,7 +3245,7 @@ function sairAdm() {
 }
 
 async function sairAdminParaPrincipal() {
-  
+  oiaPararAdmin();
   localStorage.removeItem('perfil');
   localStorage.removeItem('email');
   perfilAtual = null;
@@ -3310,83 +3323,35 @@ function abrirLoginAdminFirebase() {
   if (abrir && senha) { senha.value = ''; setTimeout(() => senha.focus(), 0); }
 }
 
+async function oiaRecuperarSenhaAdmin(){
+  const email=document.getElementById('input-email-admin').value.trim();
+  const erro=document.getElementById('erro-admin-menu');
+  if(!email){erro.textContent='Informe seu e-mail cadastrado no Firebase.';return;}
+  try{const fb=await obterBackendParceiro();if(!fb)throw new Error('Firebase indisponível.');
+      await fb.authLib.sendPasswordResetEmail(fb.auth,email);erro.textContent='Se a conta existir, você receberá um e-mail para redefinir a senha.';}
+  catch(e){erro.textContent=mensagemErroFirebase(e);}
+}
 async function entrarAdminMenu() {
-  const senhaEl = document.getElementById('input-senha-admin');
-  const erro = document.getElementById('erro-admin-menu');
-  const botao = document.getElementById('btn-entrar-admin-menu');
-  const senha = senhaEl ? senhaEl.value : '';
-
-  if (erro) erro.textContent = '';
-
-  if (!senha) {
-    if (erro) erro.textContent = 'Digite a senha.';
-    if (senhaEl) senhaEl.focus();
-    return;
-  }
-
-  if (senha !== SENHA_ADMIN_LOCAL) {
-    if (erro) erro.textContent = 'Senha incorreta.';
-    if (senhaEl) {
-      senhaEl.select();
-      senhaEl.focus();
+  const senhaEl=document.getElementById('input-senha-admin');
+  const emailEl=document.getElementById('input-email-admin');
+  const erro=document.getElementById('erro-admin-menu');
+  const botao=document.getElementById('btn-entrar-admin-menu');
+  const email=emailEl.value.trim(),senha=senhaEl.value;
+  erro.textContent='';
+  if(!email||!senha){erro.textContent='Informe o e-mail e a senha do Firebase.';return;}
+  botao.disabled=true;botao.textContent='Entrando...';
+  try{
+    const fb=await obterBackendParceiro();
+    if(!fb)throw new Error('Firebase indisponível. Verifique a conexão.');
+    await fb.authLib.signInWithEmailAndPassword(fb.auth,email,senha);
+    if(!await usuarioEhAdminFirebase(fb)){
+      await fb.authLib.signOut(fb.auth);
+      throw new Error('Conta sem permissão administrativa. Confira seu UID na coleção admins e as regras do Firestore.');
     }
-    return;
-  }
-
-  if (botao) {
-    botao.disabled = true;
-    botao.textContent = 'Entrando...';
-  }
-
-  try {
-    perfilAtual = 'admin-parceiro';
-    emailLogado = EMAIL_ADMIN_PARCEIROS;
-
-    localStorage.setItem('perfil', perfilAtual);
-    localStorage.setItem('email', emailLogado);
-
-    if (senhaEl) senhaEl.value = '';
-
-    fecharMenu();
-
-    // Abre a área ADM dentro deste mesmo HTML.
-    document.body.classList.add('modo-admin', 'usuario-logado');
-    atualizarVisibilidadeBotaoSair();
-
-    const principal = document.querySelector('.container');
-    if (principal) principal.style.display = 'none';
-
-    const area = document.getElementById('area-parceiro-app');
-    if (area) {
-      area.classList.add('aberta');
-      area.setAttribute('aria-hidden','false');
-    }
-
-    try { mostrarTelaParceiro('admin'); } catch (e) {
-      const admin = document.getElementById('parceiro-tela-admin');
-      if (admin) admin.style.display = 'block';
-    }
-
-    try { resetarNavegacaoAdmin(); } catch (e) {}
-    try { renderizarAdmin('lista_pendentes'); } catch (e) {}
-    try { await carregarPedidosAdmin(); } catch (e) {
-      console.error('Erro ao montar a lista local da ADM:', e);
-    }
-
-    const topo = document.querySelector('.area-parceiro-topo h2');
-    if (topo) topo.textContent = 'Área do Administrador';
-
-    const voltarGeral = document.getElementById('btn-voltar-area-geral');
-    if (voltarGeral) voltarGeral.style.display = 'none';
-
-    window.scrollTo(0,0);
-
-  } finally {
-    if (botao) {
-      botao.disabled = false;
-      botao.textContent = 'Entrar';
-    }
-  }
+    senhaEl.value='';
+    navegarPara('/admin');
+  }catch(e){erro.textContent=mensagemErroFirebase(e);}
+  finally{botao.disabled=false;botao.textContent='Entrar';}
 }
 
 function sair() {
@@ -3600,12 +3565,12 @@ function alternarDistribuicaoOia() {
 }
 
 function renderizarHoteis() {
-  try { const removidos=JSON.parse(localStorage.getItem('oiaEstabelecimentosExcluidos')||'[]'); if(Array.isArray(removidos))hoteis=hoteis.filter(h=>!removidos.includes(String(h.id))); } catch(e) {}
+  // Nenhuma exclusão local altera a vitrine online.
   let html = '';
 
   const listaFiltrada = perfilAtual === 'parceiro'
     ? hoteis.filter(hotel => hotel.dono === emailLogado)
-    : [...hoteis.filter(hotel => hotel.categoria === abaAtual), ...ESTABELECIMENTOS_TESTE.filter(t => t.categoria === abaAtual && testeAtivoNaCategoria(t.categoria))];
+    : [...hoteis.filter(hotel => hotel.categoria === abaAtual), ...ESTABELECIMENTOS_TESTE.filter(t => ['administrador','admin-parceiro'].includes(perfilAtual) && t.categoria === abaAtual && testeAtivoNaCategoria(t.categoria))];
 
   html = listaFiltrada.map(hotelOriginal => {
     // O hotel de demonstração aparece para todos, mas abre somente com sessão ADM.
@@ -3670,10 +3635,10 @@ function renderizarHoteis() {
   }).join('');
 
   if (!html) {
-    html = '<p style="grid-column:1/-1; text-align:center; color:#777;">Nenhum item cadastrado nessa categoria ainda.</p>';
+    html = '<p style="grid-column:1/-1;text-align:center;color:#777;">'+(oiaEstadoCatalogo==='carregando'?'Carregando catálogo online…':oiaEstadoCatalogo==='erro'?'Não foi possível conectar ao catálogo. Verifique a internet e tente novamente.':'Nenhum estabelecimento aprovado nesta categoria ainda.')+'</p>';
   }
 
-  document.getElementById('lista-hoteis').innerHTML = html;
+  document.getElementById('lista-hoteis').innerHTML = (hoteis.length&&['cache','erro'].includes(oiaEstadoCatalogo)?'<p role="status" style="grid-column:1/-1;color:#795400;text-align:center">Catálogo sem conexão. Os dados podem estar desatualizados.</p>':'')+html;
   sincronizarRotulosPreco();
 }
 
@@ -3859,25 +3824,23 @@ function cancelarExclusao() {
   document.getElementById('modal-confirmacao').classList.remove('aberto');
 }
 
-function confirmarExclusao() {
-  if ((perfilAtual !== 'administrador' && perfilAtual !== 'admin-parceiro') || idExclusaoPendente === null) {
-    cancelarExclusao();
-    return;
-  }
-
-  hoteis = hoteis.filter(h => h.id !== idExclusaoPendente);
-  salvarHoteis();
+async function confirmarExclusao() {
+  const h=hoteis.find(x=>x.id===idExclusaoPendente);
   cancelarExclusao();
-  renderizarHoteis();
+  if(h&&h.empresaId)await oiaExcluirOnline(h.empresaId);
 }
 
 function editarHotel(id) {
-  const hotel = hoteis.find(h => h.id === id);
-  idHotelEmEdicao = id;
+  const bruto=oiaAdminDados.find(e=>String(e.id)===String(id))||oiaAdminDados.find(e=>oiaIdPublico(e.id)===id);
+  const hotel=bruto?oiaConverterPublico(bruto):hoteis.find(h=>h.id===id);
+  if(!hotel||!bruto){alert('Abra o cadastro pelo painel administrativo online.');return;}
+  oiaEditorRegistro=bruto;
+  idHotelEmEdicao=hotel.id;
   imagensTemporarias = hotel.galeria && hotel.galeria.length
     ? hotel.galeria.slice(0, 6)
     : (hotel.imagem ? [hotel.imagem] : []);
   imagemTemporaria = imagensTemporarias[0] || null;
+  oiaEditorFotosInicial=JSON.stringify(imagensTemporarias);
 
   document.getElementById('modal-editar-titulo').innerText = I18N.traduzir('editarHotelTitulo');
   document.getElementById('label-categoria').style.display = 'none';
@@ -3888,16 +3851,21 @@ function editarHotel(id) {
   document.getElementById('preview-imagem').src = imagensTemporarias[0] || ('https://via.placeholder.com/400x200?text=' + encodeURIComponent(I18N.traduzir('semFoto')));
   document.getElementById('input-imagem').value = '';
   renderizarEditorFotos();
-  document.getElementById('input-nome').value = hotel.nome;
-  document.getElementById('input-desc').value = hotel.descricao;
+  document.getElementById('input-nome').value = bruto.nome||'';
+  document.getElementById('input-desc').value = bruto.descricao||'';
+  document.getElementById('input-endereco-admin').value = bruto.endereco||'';
   renderizarEditorAcessibilidade(hotel.acessibilidade);
   renderizarEditorComodidades(hotel.comodidadesDetalhadas || []);
-  alternarEditorCardapio(hotel.empresaId ? '' : hotel.categoria); // empresas do banco usam "Gerenciar Cardápio"
-  document.getElementById('input-cardapio').value = hotel.empresaId ? '' : (hotel.cardapio || []).join('\n');
-  document.getElementById('input-preco').value = hotel.preco;
-  document.getElementById('input-horario').value = hotel.horarioFuncionamento || '';
+  oiaEditorAcessInicial=lerAcessibilidadeEditor();
+  oiaEditorComodInicial=JSON.stringify(lerComodidadesEditor());
+  oiaCardapioEditavel=hotel.categoria==='restaurante'&&(!Array.isArray(bruto.cardapio)||bruto.cardapio.every(x=>typeof x==='string'));
+  alternarEditorCardapio(oiaCardapioEditavel?'restaurante':'');
+  document.getElementById('input-cardapio').value=oiaCardapioEditavel?(Array.isArray(bruto.cardapio)?bruto.cardapio:[]).join('\n'):'';
+  oiaCardapioInicial=JSON.stringify(lerCardapioEditor());
+  document.getElementById('input-preco').value = bruto.preco||'';
+  document.getElementById('input-horario').value = bruto.horario_funcionamento||bruto.horarioFuncionamento||'';
 
-  document.getElementById('input-whatsapp').value = hotel.whatsapp || '';
+  document.getElementById('input-whatsapp').value = bruto.whatsapp||'';
 
   document.getElementById('overlay-editar').classList.add('aberto');
   document.getElementById('modal-editar').classList.add('aberto');
@@ -3919,7 +3887,9 @@ function editarCardapio(id) {
 
 // Abre o modal em modo de cadastro de nova empresa (só disponível para o administrador)
 function cadastrarEmpresa() {
-  idHotelEmEdicao = null;
+  idHotelEmEdicao=null;
+  oiaEditorRegistro=null;
+  document.getElementById('input-endereco-admin').value='';
   imagemTemporaria = null;
   imagensTemporarias = [];
 
@@ -4012,6 +3982,7 @@ function lerComodidadesEditor() {
 }
 
 function fecharModalEditar() {
+  oiaEditorRegistro=null;
   document.getElementById('overlay-editar').classList.remove('aberto');
   document.getElementById('modal-editar').classList.remove('aberto');
   idHotelEmEdicao = null;
@@ -4074,73 +4045,47 @@ function preverImagem(event) {
   event.target.value = '';
 }
 
-function salvarEdicaoModal() {
-  // Modo cadastro: nenhum id em edição, cria uma nova empresa
-  if (idHotelEmEdicao === null) {
-    const nome = document.getElementById('input-nome').value.trim();
-    if (!nome) {
-      alert(I18N.traduzir('digiteNomeEmpresa'));
-      return;
+async function salvarEdicaoModal() {
+  if(oiaEditorOcupado)return;
+  const val=id=>document.getElementById(id).value.trim();
+  const nome=val('input-nome');
+  if(!nome){alert('Informe o nome do estabelecimento.');return;}
+  const antigo=oiaEditorRegistro;
+  if(!antigo&&!confirm('Confirma que os dados e fotos são reais, autorizados pelo estabelecimento e podem ser publicados?'))return;
+  oiaEditorOcupado=true;
+  const botao=document.querySelector('#modal-editar .btn-salvar-modal');
+  if(botao)botao.disabled=true;
+  try{
+    const fb=await oiaAdminBackend(),u=fb.auth.currentUser;
+    const categoria=antigo?categoriaFormulario(antigo.categoria):categoriaFormulario(val('input-categoria'));
+    const ref=antigo?fb.dbLib.doc(fb.db,'estabelecimentos',antigo.id):fb.dbLib.collection(fb.db,'estabelecimentos').doc();
+    const fotosSelecionadas=imagensTemporarias.slice();
+    const fotosAntigas=Array.isArray(antigo?.fotos)?antigo.fotos:[];
+    let fotos=fotosAntigas;
+    if(!antigo||JSON.stringify(fotosSelecionadas)!==oiaEditorFotosInicial){
+      fotos=await uploadFotosEstabelecimento(fb,u.uid,fotosSelecionadas,ref.id);
+      if(fotos.length!==fotosSelecionadas.length)throw new Error('Uma ou mais fotos não puderam ser enviadas. Nenhum cadastro foi alterado.');
     }
-    const categoria = document.getElementById('input-categoria').value;
-    const dono = document.getElementById('input-dono').value.trim();
-    if (!dono) {
-      alert(I18N.traduzir('digiteEmailResponsavel'));
-      return;
+    const acess=lerAcessibilidadeEditor(), comod=lerComodidadesEditor();
+    const payload={nome,descricao:val('input-desc'),endereco:val('input-endereco-admin'),
+      preco:val('input-preco'),horario_funcionamento:val('input-horario'),whatsapp:val('input-whatsapp').replace(/[^0-9+]/g,''),
+      fotos,atualizado_em:fb.dbLib.serverTimestamp()};
+    if(!antigo||acess!==oiaEditorAcessInicial)payload.acessibilidade=acess.split('; ').filter(Boolean);
+    if(!antigo||JSON.stringify(comod)!==oiaEditorComodInicial)payload.comodidades=comod;
+    if(antigo){
+      if(oiaCardapioEditavel&&JSON.stringify(lerCardapioEditor())!==oiaCardapioInicial)payload.cardapio=lerCardapioEditor();
+      // Atualiza somente o documento existente, sem mudar o proprietário ou aprovação.
+      await fb.dbLib.updateDoc(ref,payload);
+    }else{
+      await ref.set({...payload,categoria:categoriaFirestore(categoria),dono_uid:u.uid,dono_email:val('input-dono')||'',
+        status:'aprovado',autorizacao_publicacao:true,telefone:'',cardapio:categoria==='restaurante'?lerCardapioEditor():[],criado_em:fb.dbLib.serverTimestamp()});
     }
-
-    const novoId = hoteis.length ? Math.max(...hoteis.map(h => h.id)) + 1 : 1;
-    const novaEmpresa = {
-      id: novoId,
-      nome: nome,
-      descricao: document.getElementById('input-desc').value.trim(),
-      acessibilidade: lerAcessibilidadeEditor() || "Sem informação cadastrada",
-      preco: document.getElementById('input-preco').value.trim(),
-      horarioFuncionamento: document.getElementById('input-horario').value.trim(),
-      telefone: '',
-      whatsapp: document.getElementById('input-whatsapp').value.trim(),
-      dono: dono,
-       imagem: imagensTemporarias[0] || imagemTemporaria || "",
-       galeria: imagensTemporarias.slice(),
-      categoria: categoria,
-      comodidadesDetalhadas: lerComodidadesEditor(),
-      cardapio: categoria === 'restaurante' ? lerCardapioEditor() : []
-    };
-
-    hoteis.push(novaEmpresa);
-    salvarHoteis();
-    abaAtual = categoria;
-    document.querySelectorAll('.aba-btn').forEach(b => b.classList.remove('ativa'));
-    document.getElementById('aba-' + categoria).classList.add('ativa');
-    renderizarHoteis();
     fecharModalEditar();
-    return;
-  }
-
-  // Modo edição: atualiza empresa existente
-  const hotel = hoteis.find(h => h.id === idHotelEmEdicao);
-  if (!hotel) return;
-
-  hotel.nome = document.getElementById('input-nome').value.trim() || hotel.nome;
-  hotel.descricao = document.getElementById('input-desc').value.trim() || hotel.descricao;
-  hotel.acessibilidade = lerAcessibilidadeEditor() || hotel.acessibilidade;
-  hotel.preco = document.getElementById('input-preco').value.trim() || hotel.preco;
-  hotel.horarioFuncionamento = document.getElementById('input-horario').value.trim();
-  hotel.telefone = '';
-  hotel.whatsapp = document.getElementById('input-whatsapp').value.trim();
-  hotel.comodidadesDetalhadas = lerComodidadesEditor();
-  if (hotel.categoria === 'restaurante' && !hotel.empresaId) {
-    hotel.cardapio = lerCardapioEditor();
-  }
-  hotel.galeria = imagensTemporarias.slice();
-  hotel.imagem = imagensTemporarias[0] || imagemTemporaria || "";
-
-  salvarHoteis();
-  if (hotel.empresaId) salvarEmpresaParceiro(hotel); // grava no banco (RLS: só a empresa do próprio parceiro)
-  renderizarHoteis();
-  fecharModalEditar();
+    alert('Salvo no Firebase. O catálogo online será atualizado nos dispositivos conectados.');
+    await carregarPedidosAdmin();
+  }catch(e){alert('Não foi possível salvar no Firebase. '+mensagemErroFirebase(e));}
+  finally{oiaEditorOcupado=false;if(botao)botao.disabled=false;}
 }
-
 // ---------- MENU DE ACESSIBILIDADE ----------
 const TEMAS = ['tema-sensorial', 'tema-foco', 'tema-leitura', 'tema-cores', 'tema-navegacao'];
 
@@ -4712,7 +4657,10 @@ async function enviarPedidoParceiro() {
       const mudou=(chave)=>JSON.stringify(payload[chave]||'')!==JSON.stringify(antigo[chave]||'');
       const sensiveis=['nome','endereco','fotos'];
       const requerRevisao=sensiveis.some(mudou);
-      if(requerRevisao){
+      if(!['aprovado','em_revisao'].includes(antigo.status)){
+        await fb.dbLib.updateDoc(ref,{...payload,status:antigo.status});
+        mostrarMensagemCadastroParceiro('Alterações salvas. O cadastro continua aguardando aprovação.', 'sucesso');
+      }else if(requerRevisao){
         const proposta={};for(const chave of sensiveis)if(mudou(chave))proposta[chave]=payload[chave];
         const refEdicao=fb.dbLib.doc(fb.db,'edicoes_pendentes',estabelecimentoEditandoId);
         const batch=fb.dbLib.writeBatch(fb.db);
@@ -4851,7 +4799,7 @@ function renderizarMeusEstabelecimentos(){
   c.innerHTML=estabelecimentosDoParceiro.map(e=>{
     const foto=Array.isArray(e.fotos)&&e.fotos[0]?`<img src="${escHtml(e.fotos[0])}" alt="Foto de ${escHtml(e.nome)}">`:'<div class="meu-estabelecimento-sem-foto">Sem foto</div>';
     const st=corStatus(e.status);
-    return `<div class="meu-estabelecimento-card">${foto}<div class="meu-estabelecimento-info"><h4>${escHtml(e.nome||'Sem nome')} - ${escHtml(e.categoria||'')}</h4><p>Status: <span class="status-estabelecimento status-${st}">${escHtml(st)}</span></p><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button class="btn-editar-estabelecimento" onclick="editarEstabelecimento('${e.id}')">Editar meu card</button><button class="btn-editar-estabelecimento" onclick="trocarFotoEstabelecimento('${e.id}')">📷 Trocar foto</button></div></div></div>`;
+    return `<div class="meu-estabelecimento-card">${foto}<div class="meu-estabelecimento-info"><h4>${escHtml(e.nome||'Sem nome')} - ${escHtml(e.categoria||'')}</h4><p>Status: <span class="status-estabelecimento status-${st}">${escHtml(st)}</span></p><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button class="btn-editar-estabelecimento" onclick="editarEstabelecimento(${escHtml(JSON.stringify(e.id))})">Editar meu card</button><button class="btn-editar-estabelecimento" onclick="trocarFotoEstabelecimento(${escHtml(JSON.stringify(e.id))})">📷 Trocar foto</button></div></div></div>`;
   }).join('');
 }
 
@@ -4938,8 +4886,7 @@ function renderizarPendentesAdmin(lista){
   if(telaAtualAdmin !== 'lista_pendentes') return;
 
   // A lista já chega filtrada pelo Firebase de acordo com a aba selecionada.
-  const excluidosAdmin=new Set((()=>{try{return JSON.parse(localStorage.getItem('oiaEstabelecimentosExcluidos')||'[]').map(String)}catch{return []}})());
-  const filtrados=adminPendentesAtuais.filter(item=>!excluidosAdmin.has(String(item.id)));
+  const filtrados=adminPendentesAtuais;
 
   if(subtitulo){
     if(adminCategoriaFiltro==='todos'){
@@ -4964,16 +4911,16 @@ function renderizarPendentesAdmin(lista){
     let acoes='';
     if(status==='pendente'){
       acoes=`
-        <button class="admin-modelo-detalhes" onclick="verDetalhesPendenteAdmin('${e.id}')">Detalhes</button>
-        <button class="admin-modelo-aprovar" onclick="alterarStatusEstabelecimento('${e.id}','aprovado')">Aceitar</button>
-        <button class="admin-modelo-reprovar" onclick="recusarEstabelecimentoAdmin('${e.id}')">Recusar</button>`;
+        <button class="admin-modelo-detalhes" onclick="verDetalhesPendenteAdmin(${escHtml(JSON.stringify(e.id))})">Detalhes</button>
+        <button class="admin-modelo-aprovar" onclick="alterarStatusEstabelecimento(${escHtml(JSON.stringify(e.id))},'aprovado')">Aceitar</button>
+        <button class="admin-modelo-reprovar" onclick="recusarEstabelecimentoAdmin(${escHtml(JSON.stringify(e.id))})">Recusar</button>`;
     }else if(status==='aprovado'){
       acoes=`
-        <button class="admin-modelo-detalhes" onclick="verDetalhesPendenteAdmin('${e.id}')">Detalhes</button>
+        <button class="admin-modelo-detalhes" onclick="verDetalhesPendenteAdmin(${escHtml(JSON.stringify(e.id))})">Detalhes</button>
         <span class="admin-modelo-status-aprovado">✓ Aprovado</span>`;
     }else{
       acoes=`
-        <button class="admin-modelo-detalhes" onclick="verDetalhesPendenteAdmin('${e.id}')">Detalhes</button>
+        <button class="admin-modelo-detalhes" onclick="verDetalhesPendenteAdmin(${escHtml(JSON.stringify(e.id))})">Detalhes</button>
         <span class="admin-modelo-status-outro">${statusSeguro}</span>`;
     }
 
@@ -4983,35 +4930,9 @@ function renderizarPendentesAdmin(lista){
         <small>${escHtml(rotulo)}</small>
         <span class="admin-modelo-badge admin-status-${statusSeguro}">${statusSeguro}</span>
       </div>
-      <div class="admin-modelo-acoes">${acoes}<button type="button" class="oia-admin-apagar" title="Apagar estabelecimento" aria-label="Apagar estabelecimento" data-oia-excluir-id="${escHtml(String(e.id))}" >🗑️ Excluir</button></div>
+      <div class="admin-modelo-acoes">${acoes}<button type="button" class="oia-admin-apagar" title="Arquivar estabelecimento" aria-label="Arquivar estabelecimento" data-oia-excluir-id="${escHtml(String(e.id))}" >🗑️ Excluir</button></div>
     </div>`;
   }).join('');
-}
-
-async function recusarEstabelecimentoAdmin(id){
-  if(!confirm('Tem certeza que quer apagar?')) return;
-
-  const fb=await obterBackendParceiro();
-  if(!fb)return;
-
-  const item = (adminPendentesAtuais || []).find(e => String(e.id) === String(id));
-  const colecao = item && item._colecao && item._colecao !== 'html'
-    ? item._colecao
-    : 'estabelecimentos';
-
-  if(item && item._colecao === 'html'){
-    alert('Este estabelecimento existe apenas dentro do HTML e não possui registro no Firebase para apagar.');
-    return;
-  }
-
-  try{
-    await fb.dbLib.deleteDoc(
-      fb.dbLib.doc(fb.db,colecao,id)
-    );
-    await carregarPedidosAdmin();
-  }catch(e){
-    alert('Não foi possível apagar: '+mensagemErroFirebase(e));
-  }
 }
 
 function verDetalhesPendenteAdmin(id){
@@ -5024,122 +4945,95 @@ function renderizarDetalhePendenteAdmin(){
   if(!e){c.innerHTML='<button class="admin-oia-voltar" onclick="voltarAdmin()">← Voltar</button><div class="admin-oia-detalhe"><p class="parceiro-erro">Estabelecimento não encontrado.</p></div>';return;}
   const fotos=(Array.isArray(e.fotos)?e.fotos:[]).filter(Boolean);
   const blocoFotos=fotos.length?`<div class="admin-oia-fotos">${fotos.map((f,i)=>`<img src="${escHtml(f)}" alt="Foto ${i+1} de ${escHtml(e.nome||'estabelecimento')}">`).join('')}</div>`:'';
-  c.innerHTML=`<button class="admin-oia-voltar" onclick="voltarAdmin()">← Voltar</button><div class="admin-oia-detalhe"><div class="admin-oia-detalhe-card"><h3>${escHtml(e.nome||'Sem nome')} - ${escHtml(e.categoria||'')}</h3>${blocoFotos}<p><strong>Dono:</strong> ${escHtml(e.dono_email||'-')}</p><p><strong>Telefone:</strong> ${escHtml(e.telefone||'-')}</p><p><strong>Preço:</strong> ${escHtml(e.preco||'-')}</p><p><strong>Descrição:</strong> ${escHtml(e.descricao||'-')}</p><p><strong>Acessibilidade:</strong> ${escHtml((e.acessibilidade||[]).join(', ')||'-')}</p><p><strong>Comodidades:</strong> ${escHtml((e.comodidades||[]).join(', ')||'-')}</p><div class="admin-oia-actions" style="padding:12px 0 0">${String(e.status||'pendente').toLowerCase()==='pendente'?`<button class="admin-oia-btn admin-oia-btn-verde" onclick="alterarStatusEstabelecimento('${e.id}','aprovado')">APROVAR</button><button class="admin-oia-btn admin-oia-btn-vermelho" onclick="recusarEstabelecimentoAdmin('${e.id}')">RECUSAR</button>`:`<span class="admin-modelo-status-aprovado">Status: ${escHtml(e.status||'aprovado')}</span>`}</div></div></div>`;
+  c.innerHTML=`<button class="admin-oia-voltar" onclick="voltarAdmin()">← Voltar</button><div class="admin-oia-detalhe"><div class="admin-oia-detalhe-card"><h3>${escHtml(e.nome||'Sem nome')} - ${escHtml(e.categoria||'')}</h3>${blocoFotos}<p><strong>Dono:</strong> ${escHtml(e.dono_email||'-')}</p><p><strong>Telefone:</strong> ${escHtml(e.telefone||'-')}</p><p><strong>Preço:</strong> ${escHtml(e.preco||'-')}</p><p><strong>Descrição:</strong> ${escHtml(e.descricao||'-')}</p><p><strong>Acessibilidade:</strong> ${escHtml((e.acessibilidade||[]).join(', ')||'-')}</p><p><strong>Comodidades:</strong> ${escHtml((e.comodidades||[]).join(', ')||'-')}</p><div class="admin-oia-actions" style="padding:12px 0 0">${String(e.status||'pendente').toLowerCase()==='pendente'?`<button class="admin-oia-btn admin-oia-btn-verde" onclick="alterarStatusEstabelecimento(${escHtml(JSON.stringify(e.id))},'aprovado')">APROVAR</button><button class="admin-oia-btn admin-oia-btn-vermelho" onclick="recusarEstabelecimentoAdmin(${escHtml(JSON.stringify(e.id))})">RECUSAR</button>`:`<span class="admin-modelo-status-aprovado">Status: ${escHtml(e.status||'aprovado')}</span>`}</div></div></div>`;
 }
 function renderizarCadastroAdmin(){
   const c=document.getElementById('admin-oia-cadastro-view');if(!c)return;
-  c.innerHTML=`<button class="admin-oia-voltar" onclick="voltarAdmin()">← Voltar</button><div class="admin-oia-cadastro-info"><h3 style="color:#173c2b;margin-top:0">Cadastrar Empresa</h3><p>Para evitar misturar o fluxo administrativo com o cadastro do parceiro, este botão permanece dentro da navegação isolada do admin.</p><p class="parceiro-ajuda">O cadastro de estabelecimentos continua sendo feito pelo formulário oficial da Área do Parceiro, onde a seção de Acessibilidade e Comodidades permanece bloqueada e intacta.</p></div>`;
+  c.innerHTML='<button class="admin-oia-voltar" onclick="voltarAdmin()">← Voltar</button><div class="admin-oia-cadastro-info"><h3>Cadastrar Empresa</h3><button class="btn" onclick="cadastrarEmpresa()">Cadastrar estabelecimento no Firebase</button><p>Cadastros antigos deste navegador podem ser recuperados abaixo. Confirme os dados e a autorização antes de publicar.</p><button class="btn" onclick="oiaRecuperarLegado()">Recuperar cadastro antigo</button><button class="btn" onclick="oiaExportarLegado()">Baixar backup local (privado)</button><div id="oia-legado-lista"></div></div>';
+}
+function oiaAtualizarListaAdmin(){
+  adminPendentesAtuais=oiaAdminDados.filter(e=>adminCategoriaFiltro==='todos'||normalizarCategoriaAdmin(e.categoria||e.tipo)===adminCategoriaFiltro);
+  if(telaAtualAdmin==='lista_pendentes')renderizarPendentesAdmin(adminPendentesAtuais);
+  else if(telaAtualAdmin==='detalhe_pendente')renderizarDetalhePendenteAdmin();
 }
 async function carregarPedidosAdmin(){
-  try { const removidos=JSON.parse(localStorage.getItem('oiaEstabelecimentosExcluidos')||'[]'); if(Array.isArray(removidos))hoteis=hoteis.filter(h=>!removidos.includes(String(h.id))); } catch(e) {}
-  // IMPORTANTE:
-  // A lista da ADM vem diretamente dos estabelecimentos que já estão
-  // dentro deste próprio HTML. Não depende do Firebase para aparecer.
-  const todosDoHtml = Array.isArray(hoteis)
-    ? hoteis.map((h, i) => ({
-        id: String(h.id ?? ('html_' + i)),
-        _colecao: 'html',
-        nome: h.nome || '',
-        categoria: h.categoria || h.tipo || 'hotel',
-        tipo: h.tipo || h.categoria || 'hotel',
-        descricao: h.descricao || '',
-        telefone: h.telefone || '',
-        whatsapp: h.whatsapp || '',
-        preco: h.preco || '',
-        endereco: h.endereco || '',
-        cidade: h.cidade || '',
-        fotos: Array.isArray(h.galeria)
-          ? h.galeria
-          : (h.imagem ? [h.imagem] : []),
-        acessibilidade: Array.isArray(h.acessibilidade)
-          ? h.acessibilidade
-          : (h.acessibilidade ? [h.acessibilidade] : []),
-        comodidades: Array.isArray(h.comodidades) ? h.comodidades : [],
-        status: h.status || 'aprovado',
-        dono_email: h.dono || ''
-      }))
-    : [];
-
-  // Inclui estabelecimentos aprovados pelo fluxo local de parceiros.
-  let publicadosLocais=[];
-  try {
-    const dados=JSON.parse(localStorage.getItem('estabelecimentosPublicos')||'[]');
-    if(Array.isArray(dados)) publicadosLocais=dados.filter(e=>e && e.status!=='reprovado').map(e=>({
-      ...e, id:String(e.id), _colecao:'local',
-      categoria:e.categoria||e.tipo||'hotel',
-      tipo:e.tipo||e.categoria||'hotel', status:e.status||'aprovado'
-    }));
-  } catch(e) { console.warn('Falha ao ler estabelecimentos locais',e); }
-  const jaListados=new Set(todosDoHtml.map(e=>String(e.id)));
-  const idsExcluidos=new Set((()=>{try{return JSON.parse(localStorage.getItem('oiaEstabelecimentosExcluidos')||'[]').map(String)}catch(e){return []}})());
-  const todos=[...todosDoHtml,...publicadosLocais.filter(e=>!jaListados.has(String(e.id)))].filter(e=>!idsExcluidos.has(String(e.id)));
-  let lista = todos;
-
-  if(adminCategoriaFiltro === 'hotel'){
-    lista = todos.filter(item => {
-      const tipo = String(item.tipo || item.categoria || '').toLowerCase();
-      return tipo.includes('hotel');
-    });
-  }else if(adminCategoriaFiltro === 'pousada'){
-    lista = todos.filter(item => {
-      const tipo = String(item.tipo || item.categoria || '').toLowerCase();
-      return tipo.includes('pousada');
-    });
-  }else if(adminCategoriaFiltro === 'restaurante'){
-    lista = todos.filter(item => {
-      const tipo = String(item.tipo || item.categoria || '').toLowerCase();
-      return tipo.includes('rest');
-    });
-  }
-
-  adminPendentesAtuais = lista;
-
-  // Renderização direta da lista local.
-  renderizarAdmin('lista_pendentes');
+  if(oiaAdminIniciando)return oiaAdminIniciando;
+  oiaAdminIniciando=(async()=>{
+    try{
+      const fb=await oiaAdminBackend(),uid=fb.auth.currentUser.uid;
+      if(oiaAdminParar&&oiaAdminUid===uid){oiaAtualizarListaAdmin();return;}
+      oiaPararAdmin();oiaAdminUid=uid;
+      const c=document.getElementById('lista-pedidos-admin');
+      if(c)c.textContent='Carregando cadastros do Firebase…';
+      oiaAdminParar=fb.dbLib.onSnapshot(fb.dbLib.collection(fb.db,'estabelecimentos'),snap=>{
+        oiaAdminDados=snap.docs.map(d=>({...d.data(),id:d.id,_colecao:'estabelecimentos'}));
+        oiaAtualizarListaAdmin();
+      },e=>{
+        if(c)c.textContent='Não foi possível ler o Firestore. Confira as regras da coleção estabelecimentos: '+(e.code||'erro de conexão');
+        oiaAdminParar=null;
+      });
+    }catch(e){const c=document.getElementById('lista-pedidos-admin');if(c)c.textContent=mensagemErroFirebase(e);}
+  })();
+  try{await oiaAdminIniciando;}finally{oiaAdminIniciando=null;}
 }
 async function alterarStatusEstabelecimento(id,status){
-  const fb=await obterBackendParceiro();
-  if(!fb)return;
-
-  const item = (adminPendentesAtuais || []).find(e => String(e.id) === String(id));
-  const colecao = item && item._colecao && item._colecao !== 'html'
-    ? item._colecao
-    : 'estabelecimentos';
-
-  // Itens que existem apenas no HTML não podem ser alterados no Firebase.
-  if(item && item._colecao === 'html'){
-    alert('Este estabelecimento existe apenas dentro do HTML e não possui registro no Firebase para atualizar.');
-    return;
-  }
-
+  if(!['aprovado','reprovado','arquivado'].includes(status))return;
   try{
-    await fb.dbLib.updateDoc(
-      fb.dbLib.doc(fb.db,colecao,id),
-      {status:status}
-    );
+    const fb=await oiaAdminBackend();
+    const ref=fb.dbLib.doc(fb.db,'estabelecimentos',String(id));
+    const snap=await fb.dbLib.getDoc(ref);
+    if(!snap.exists())throw new Error('Cadastro não encontrado.');
+    if(status==='aprovado'&&snap.data().autorizacao_publicacao!==true){alert('O cadastro precisa de autorização de publicação registrada.');return;}
+    await fb.dbLib.updateDoc(ref,{status,atualizado_em:fb.dbLib.serverTimestamp()});
     await carregarPedidosAdmin();
-  }catch(e){
-    alert('Não foi possível atualizar: '+mensagemErroFirebase(e));
+  }catch(e){alert('Não foi possível atualizar: '+mensagemErroFirebase(e));}
+}
+async function oiaExcluirOnline(id){
+  if(!confirm('Arquivar este estabelecimento? Ele sairá da vitrine em todos os dispositivos, mas os dados ficarão no Firebase.'))return;
+  await alterarStatusEstabelecimento(id,'arquivado');
+}
+function recusarEstabelecimentoAdmin(id) {
+  if(confirm('Recusar o cadastro? Ele deixará de aparecer no catálogo.'))return alterarStatusEstabelecimento(id,'reprovado');
+}
+function oiaDadosLegados(){
+  const resultado={exemplos_do_html:oiaExemplosLegados};
+  for(const chave of ['estabelecimentosPublicos','parceirosPendentes','parceirosReprovados','oiaEstabelecimentosExcluidos','oiahospe_catalogo_aprovados_cache']){
+    try{resultado[chave]=JSON.parse(localStorage.getItem(chave)||'[]');}catch(e){}
   }
+  return resultado;
+}
+async function oiaExportarLegado(){
+  try{await oiaAdminBackend();
+    const blob=new Blob([JSON.stringify(oiaDadosLegados(),null,2)],{type:'application/json'});
+    const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='OiaHospe-backup-local.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);
+  }catch(e){alert(mensagemErroFirebase(e));}
+}
+async function oiaRecuperarLegado(){
+  try{await oiaAdminBackend();
+    const dados=oiaDadosLegados();
+    const lista=document.getElementById('oia-legado-lista');lista.replaceChildren();
+    const registros=[...(Array.isArray(dados.estabelecimentosPublicos)?dados.estabelecimentosPublicos:[]),...(Array.isArray(dados.parceirosPendentes)?dados.parceirosPendentes:[]),...dados.exemplos_do_html];
+    const removidos=new Set((Array.isArray(dados.oiaEstabelecimentosExcluidos)?dados.oiaEstabelecimentosExcluidos:[]).map(String));
+    for(const e of registros.filter(e=>e&&e.nome&&!removidos.has(String(e.id)))){
+      const b=document.createElement('button');b.type='button';b.className='btn';b.textContent='Revisar: '+e.nome;
+      b.onclick=()=>{
+        if(oiaAdminDados.some(x=>String(x.nome||'').trim().toLowerCase()===String(e.nome).trim().toLowerCase()&&categoriaFormulario(x.categoria)===categoriaFormulario(e.categoria))){alert('Já existe um cadastro com este nome e categoria no Firebase. Edite o registro existente.');return;}
+        cadastrarEmpresa();
+        const campos={'input-nome':e.nome,'input-desc':e.descricao,'input-endereco-admin':e.endereco,'input-preco':e.preco,'input-whatsapp':e.whatsapp,'input-horario':e.horario_funcionamento||e.horarioFuncionamento,'input-categoria':categoriaFormulario(e.categoria||e.tipo)};
+        for(const [id,v] of Object.entries(campos))document.getElementById(id).value=v||'';
+        // Fotos antigas e dados do responsável não são publicados automaticamente.
+        alternarEditorCardapio(categoriaFormulario(e.categoria||e.tipo));
+        alert('Revise todos os dados, adicione fotos reais e autorizadas e confirme a publicação. O proprietário deverá ser vinculado separadamente se precisar editar.');
+      };
+      lista.append(b);
+    }
+    if(!lista.children.length)lista.textContent='Nenhum cadastro antigo encontrado.';
+  }catch(e){alert(mensagemErroFirebase(e));}
 }
 async function abrirRotaAdmin(){
   const fb = await obterBackendParceiro();
   let autorizado = false;
-
-  if (fb) {
-    try {
-      await fb.auth.authStateReady();
-      const usuario = fb.auth.currentUser;
-      autorizado = !!(
-        usuario &&
-        usuario.email &&
-        usuario.email.toLowerCase() === EMAIL_ADMIN_PARCEIROS.toLowerCase()
-      );
-    } catch (e) {
-      autorizado = false;
-    }
-  }
-
+  try{autorizado=await usuarioEhAdminFirebase(fb);}catch(e){autorizado=false;}
   if (!autorizado) {
     const area = document.getElementById('area-parceiro-app');
     if (area) {
@@ -5202,68 +5096,32 @@ async function abrirRotaAdmin(){
 
 // Catálogo público passa a ler os estabelecimentos aprovados.
 async function carregarEmpresasAprovadas(){
-  // Mostra primeiro o último catálogo online salvo, caso exista.
-  try {
-    const cache = JSON.parse(localStorage.getItem('oiahospe_catalogo_aprovados_cache') || '[]');
-    if (Array.isArray(cache) && cache.length) {
-      hoteis = hoteis.filter(h => !h.empresaId).concat(cache);
+  if(oiaPublicoParar)return;
+  if(oiaPublicoIniciando)return oiaPublicoIniciando;
+  oiaPublicoIniciando=(async()=>{
+    const fb=await obterBackendParceiro();
+    if(!fb){oiaEstadoCatalogo='erro';renderizarHoteis();return;}
+    const q=fb.dbLib.query(fb.dbLib.collection(fb.db,'estabelecimentos'),fb.dbLib.where('status','in',['aprovado','em_revisao']));
+    oiaPublicoParar=fb.dbLib.onSnapshot(q,snap=>{
+      if(snap.metadata?.hasPendingWrites)return;
+      if(snap.metadata?.fromCache&&snap.empty){oiaEstadoCatalogo=hoteis.length?'cache':'carregando';renderizarHoteis();return;}
+      const detalhesAnteriores=hoteis.find(h=>h.id===idDetalhesAberto);
+      hoteis=snap.docs.map(d=>({...d.data(),id:d.id})).filter(e=>['aprovado','em_revisao'].includes(e.status)).map(oiaConverterPublico);
+      oiaEstadoCatalogo=snap.metadata?.fromCache?'cache':'online';
       renderizarHoteis();
-    }
-  } catch (_) {}
-
-  const fb=await obterBackendParceiro();
-  if(!fb) {
-    renderizarHoteis();
-    return;
-  }
-
-  try{
-    const q=fb.dbLib.query(
-      fb.dbLib.collection(fb.db,'estabelecimentos'),
-      fb.dbLib.where('status','in',['aprovado','em_revisao'])
-    );
-
-    const snap=await fb.dbLib.getDocs(q);
-    const dados=snap.docs.map(d=>({id:d.id,...d.data()}));
-
-    const conv=dados.map((e,i)=>({
-      id: 900000+i,
-      empresaId:e.id,
-      status:e.status,
-      nome:e.nome||'',
-      descricao:e.descricao||'',
-      acessibilidade:Array.isArray(e.acessibilidade)
-        ? e.acessibilidade.join('; ')
-        : 'Sem informação cadastrada',
-      preco:e.preco||'',
-      horarioFuncionamento:e.horario_funcionamento||'',
-      telefone:e.telefone||'',
-      whatsapp:e.whatsapp||'',
-      dono:'',
-      endereco:e.endereco||'',
-      imagem:(e.fotos||[])[0]||'',
-      galeria:Array.isArray(e.fotos)?e.fotos:[],
-      categoria:categoriaFormulario(e.categoria),
-      comodidades:Array.isArray(e.comodidades)?e.comodidades:[],
-      comodidadesDetalhadas:Array.isArray(e.comodidades)?e.comodidades.slice():[],
-      cardapio:Array.isArray(e.cardapio)?e.cardapio:[]
-    }));
-
-    hoteis=hoteis.filter(h=>!h.empresaId).concat(conv);
-    document.querySelectorAll('.oia-badge-revisao').forEach(x=>x.remove());
-
-    try {
-      localStorage.setItem(
-        'oiahospe_catalogo_aprovados_cache',
-        JSON.stringify(conv)
-      );
-    } catch (_) {}
-
-    renderizarHoteis();
-  }catch(e){
-    console.warn('Não foi possível carregar estabelecimentos aprovados:',e);
-    renderizarHoteis();
-  }
+      if(idDetalhesAberto!=null&&!hoteis.some(h=>h.id===idDetalhesAberto)&&!ESTABELECIMENTOS_TESTE.some(t=>t.id===idDetalhesAberto)){
+        fecharPaginaDetalhes();
+      }else if(detalhesAnteriores&&document.getElementById('pagina-detalhes')?.classList.contains('aberta')){
+        const atual=hoteis.find(h=>h.id===idDetalhesAberto);
+        if(atual&&JSON.stringify(atual)!==JSON.stringify(detalhesAnteriores))abrirPaginaDetalhes(atual.id);
+      }
+    },e=>{
+      console.warn('Falha no catálogo Firestore:',e.code||'erro');
+      oiaEstadoCatalogo='erro';oiaPublicoParar=null;renderizarHoteis();
+    });
+  })();
+  try{await oiaPublicoIniciando;}catch(e){oiaEstadoCatalogo='erro';renderizarHoteis();}
+  finally{oiaPublicoIniciando=null;}
 }
 
 // Fluxo público "Quero ser parceiro": sempre abre um cadastro novo e independente.
@@ -5559,7 +5417,11 @@ window.addEventListener('DOMContentLoaded', function () {
          }
         botoes.forEach(b=>b.disabled=true);
         try{
-          await fb.dbLib.updateDoc(fb.dbLib.doc(fb.db,'empresas',item.id),{status, motivoReprova:motivo});
+          await oiaAdminBackend();
+          const vigente=await fb.dbLib.getDoc(fb.dbLib.doc(fb.db,'estabelecimentos',item.id));
+          if(!vigente.exists()||vigente.data().status!=='pendente')throw new Error('Pedido já analisado.');
+          if(status==='aprovado'&&vigente.data().autorizacao_publicacao!==true)throw new Error('Autorização de publicação não registrada.');
+          await fb.dbLib.updateDoc(fb.dbLib.doc(fb.db,'estabelecimentos',item.id),{status, motivoReprova:motivo});
           painel.querySelector('#oia-fb-status').textContent=`Cadastro ${status}: ${item.nome||''}`;
            avisarParceiroWhatsApp(item,status,motivo);
         }catch(e){alert('Não foi possível atualizar o cadastro. Verifique as permissões do Firebase.');botoes.forEach(b=>b.disabled=false);}
@@ -5577,8 +5439,8 @@ window.addEventListener('DOMContentLoaded', function () {
       const fb=await obterBackendParceiro();if(!fb)return;
       await fb.auth.authStateReady();
       const usuario=fb.auth.currentUser;
-      if(!usuario||!usuario.email||usuario.email.toLowerCase()!==EMAIL_ADMIN_PARCEIROS.toLowerCase()){status.textContent='Acesso administrativo necessário.';return;}
-      const q=fb.dbLib.query(fb.dbLib.collection(fb.db,'empresas'),fb.dbLib.where('status','==','pendente'));
+      if(!await usuarioEhAdminFirebase(fb)){status.textContent='Acesso administrativo necessário.';return;}
+      const q=fb.dbLib.query(fb.dbLib.collection(fb.db,'estabelecimentos'),fb.dbLib.where('status','==','pendente'));
       let primeira=true;
       parar=fb.dbLib.onSnapshot(q,snap=>{
         const itens=snap.docs.map(d=>({id:d.id,...d.data()}));
@@ -5615,7 +5477,7 @@ let oiaPararRevisoes=null;
 async function oiaMonitorarRevisoesAdmin(){
  const fb=await obterBackendParceiro();if(!fb)return;
  await fb.auth.authStateReady();const usuario=fb.auth.currentUser;
- if(!usuario||String(usuario.email||'').toLowerCase()!==String(EMAIL_ADMIN_PARCEIROS).toLowerCase())return;
+ if(!await usuarioEhAdminFirebase(fb))return;
  let painel=document.getElementById('oia-revisoes-admin');
  if(!painel){painel=document.createElement('section');painel.id='oia-revisoes-admin';painel.style='padding:16px;margin:15px 0;border:1px solid #d8e4dc;border-radius:12px;background:#fff';
  painel.innerHTML='<h3>Edições aguardando revisão (até 24h úteis)</h3><div id="oia-lista-revisoes">Carregando...</div>';
@@ -5632,6 +5494,8 @@ async function oiaMonitorarRevisoesAdmin(){
  for(const [txt,aprovado] of [['Aprovar edição',true],['Reprovar edição',false]]){const botao=document.createElement('button');botao.textContent=txt;botao.style='margin:5px;padding:10px;background:'+(aprovado?'#14532d':'#ddd')+';color:'+(aprovado?'white':'#222')+';border:0;border-radius:8px';
  botao.onclick=async()=>{botao.disabled=true;try{const batch=fb.dbLib.writeBatch(fb.db);
  const ref=fb.dbLib.doc(fb.db,'estabelecimentos',d.id), pend=fb.dbLib.doc(fb.db,'edicoes_pendentes',d.id);
+ await oiaAdminBackend();
+ const atual=await fb.dbLib.getDoc(ref);if(!atual.exists()||atual.data().status!=='em_revisao')throw new Error('Cadastro não está mais em revisão.');
  batch.update(ref,aprovado?{...pedido.alteracoes,status:'aprovado'}:{status:'aprovado'});
  batch.update(pend,{status:aprovado?'aprovado':'reprovado',analisado_em:fb.dbLib.serverTimestamp()});await batch.commit();await carregarEmpresasAprovadas();
  }catch(err){alert('Falha ao revisar edição: '+err.message);botao.disabled=false;}};div.append(botao);}lista.append(div);});
@@ -5649,138 +5513,6 @@ renderizarHoteis=function(...args){const r=oiaRenderizarHoteisOriginal.apply(thi
   }});
  }
 },0);return r;};
-</script>
-<script>
-/* Fluxo local OiaHospe (sem Firebase): armazenado apenas neste navegador. */
-(function(){
-'use strict';
-const CHAVE_PEND='parceirosPendentes', CHAVE_PUB='estabelecimentosPublicos';
-function ler(chave){try{const v=JSON.parse(localStorage.getItem(chave)||'[]');return Array.isArray(v)?v:[]}catch(e){return []}}
-function gravar(chave,v){localStorage.setItem(chave,JSON.stringify(v))}
-function valor(id){return (document.getElementById(id)?.value||'').trim()}
-function escolha(sel){return [...document.querySelectorAll(sel)].filter(el=>el.checked).map(el=>el.value||el.dataset.nome||el.parentElement?.innerText.trim()||'')}
-function seguro(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function idNovo(){return 'local-'+Date.now()+'-'+Math.random().toString(36).slice(2,9)}
-function transformarPublico(p){
- return {id:p.id, empresaId:p.id, nome:p.nome, endereco:p.endereco, descricao:p.descricao||'', preco:p.preco ? 'R$ '+String(p.preco).replace(/^R\$\s*/,'') : '', whatsapp:p.whatsapp,
- telefone:p.telefone||'',categoria:p.categoria,comodidades:p.comodidades||[],acessibilidade:p.acessibilidade||[],fotos:p.fotos||[],imagem:p.fotos?.[0]||'',dono:p.email||'',status:'aprovado',localOia:true};
-}
-function atualizarVitrine(){
- try {
-  const orig=hoteis.filter(x=>!x.localOia);
-  hoteis=orig.concat(ler(CHAVE_PUB).filter(x=>x.status==='aprovado').map(transformarPublico));
-  renderizarHoteis();
- } catch(e){console.warn('Erro ao atualizar a vitrine local',e)}
-}
-window.enviarPedidoParceiro=async function(e){
- if (bloquearCadastroEmTeste()) return;
- const botao=document.getElementById('btn-enviar-pedido-parceiro');
- if(botao?.dataset.enviando==='1')return;
- const checkbox=document.getElementById('autorizaPublicacao');
- if(!checkbox?.checked){alert('Você precisa autorizar a publicação automática');return}
- if(typeof validarCadastroParceiro==='function'&&!validarCadastroParceiro()){alert('Preencha os campos obrigatórios.');return}
- const fotos=Array.isArray(window.fotosCadastro)?window.fotosCadastro:(typeof fotosCadastro!=='undefined'?fotosCadastro:[]);
- const registro={
-   id:idNovo(), nome:valor('cad-hotel-parceiro'), endereco:valor('cad-endereco-parceiro'),
-   whatsapp:valor('cad-whats-parceiro').replace(/\D/g,''),
-   categoria:valor('cad-categoria-parceiro'), descricao:valor('cad-descricao-parceiro'),
-   preco:valor('cad-preco-parceiro'),email:valor('cad-email-parceiro').toLowerCase(),
-   telefone:valor('cad-telefone-parceiro'), comodidades:escolha('.comod-parceiro:checked'),
-   acessibilidade:escolha('.acess-parceiro:checked'), fotos:[...fotos],
-   autorizacao_publicacao:true,autorizaPublicacao:true, prazo_24h_uteis_aceito:true,
-   termos_aceitos:!!document.getElementById('aceite-termos-parceiro')?.checked,
-   data:new Date().toISOString(),status:'pendente'
- };
- // A senha continua no formulário, mas não é persistida em texto puro no localStorage.
- if(!registro.nome||!registro.endereco||registro.whatsapp.length<10){alert('Preencha nome, endereço e WhatsApp válido.');return}
- try{
-  const lista=ler(CHAVE_PEND);lista.push(registro);gravar(CHAVE_PEND,lista);
-  // A gravação terminou: limpa todos os campos, inclusive os que o reset antigo não abrangia.
-  const formulario=e?.target?.id==='form-cadastro-parceiro' ? e.target : document.getElementById('form-cadastro-parceiro');
-  if(formulario)formulario.reset();
-  // Limpeza explícita: campos podem ter sido preenchidos por scripts ou pelo navegador.
-  ['cad-email-parceiro','cad-senha-parceiro','cad-hotel-parceiro',
-   'cad-endereco-parceiro','cad-whats-parceiro','cad-descricao-parceiro',
-   'cad-preco-parceiro'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
-  const categoria=document.getElementById('cad-categoria-parceiro');
-  if(categoria)categoria.value='hotel';
-  if(formulario)formulario.querySelectorAll('input[type="checkbox"]').forEach(cb=>{cb.checked=false;});
-  ['autorizaPublicacao','aceite-termos-parceiro','aceitaTermos'].forEach(id=>{
-    const cb=document.getElementById(id);if(cb)cb.checked=false;
-  });
-  const inputFotos=document.getElementById('cad-fotos-parceiro');
-  if(inputFotos)inputFotos.value='';
-  fotosCadastro=[];
-  if(typeof renderizarFotosCadastro==='function')renderizarFotosCadastro();
-  const preview=document.getElementById('cad-fotos-grid')||document.getElementById('listaFotosPreview');
-  if(preview)preview.innerHTML='';
-  const contador=document.getElementById('cad-fotos-contador')||document.getElementById('contadorFotos');
-  if(contador)contador.textContent='0 / 6 fotos';
-  const erro=document.getElementById('erro-cadastro-parceiro');
-  if(erro)erro.textContent='';
-  const sucesso=document.getElementById('cadastro-sucesso-local');
-  if(formulario)formulario.style.display='none';
-  if(sucesso)sucesso.style.display='block';
-  if(window.oiaTimerSucessoCadastro)clearTimeout(window.oiaTimerSucessoCadastro);
-  window.oiaTimerSucessoCadastro=setTimeout(()=>{
-    if(sucesso)sucesso.style.display='none';
-    if(formulario)formulario.style.display='block';
-    if(typeof validarCadastroParceiro==='function')validarCadastroParceiro();
-  },5000);
-  mostrarPendentesLocais();
- }catch(e){alert('Não foi possível salvar neste navegador. Verifique o espaço disponível (principalmente o tamanho das fotos).')}
-};
-function painelExiste(){return !!document.querySelector('#parceiro-tela-admin')}
-function autorizado(){return document.body.classList.contains('modo-admin') && (document.querySelector('#parceiro-tela-admin')?.offsetParent!==null || document.getElementById('area-parceiro-app')?.classList.contains('aberta'))}
-function mostrarPendentesLocais(){
- if(!painelExiste())return;
- let sec=document.getElementById('oia-admin-local-pendentes');
- if(!sec){
-   sec=document.createElement('section');sec.id='oia-admin-local-pendentes';sec.style.cssText='margin:16px 0;padding:15px;border:2px solid #14532d;border-radius:12px;background:white;color:#222';
-   sec.innerHTML='<h3 style="color:#14532d">Cadastros pendentes (neste dispositivo)</h3><p style="font-size:12px;color:#666">Salvos em localStorage — sem Firebase</p><div id="oia-lista-local-pendentes"></div>';
-   const target=document.getElementById('lista-pedidos-admin');
-   if(target?.parentElement)target.parentElement.insertBefore(sec,target);
-   else document.getElementById('parceiro-tela-admin').prepend(sec);
- }
- sec.style.display=autorizado()?'block':'none';
- if(!autorizado())return;
- const pendentes=ler(CHAVE_PEND).filter(p=>p.status==='pendente');
- const lista=document.getElementById('oia-lista-local-pendentes');
- lista.replaceChildren();
- if(!pendentes.length){lista.textContent='Nenhum cadastro pendente neste navegador.';return}
- for(const p of pendentes){
-   const card=document.createElement('div');card.className='pedido-admin-card';
-   const data=p.data?new Date(p.data).toLocaleString('pt-BR'):'';
-   card.innerHTML='<h4>'+seguro(p.nome)+'</h4><p><strong>Categoria:</strong> '+seguro(p.categoria)+'</p><p><strong>Endereço:</strong> '+seguro(p.endereco)+'</p><p><strong>WhatsApp:</strong> '+seguro(p.whatsapp)+'</p><p><strong>E-mail:</strong> '+seguro(p.email)+'</p><p><strong>Descrição:</strong> '+seguro(p.descricao)+'</p><p><strong>Preço:</strong> '+seguro(p.preco)+'</p><p><strong>Data:</strong> '+seguro(data)+'</p><p><strong>Autorização 24h:</strong> '+(p.autorizaPublicacao?'Sim':'Não')+'</p>';
-   const acoes=document.createElement('div');acoes.className='pedido-admin-acoes';
-   for(const [rotulo,status,classe] of [['Aprovar','aprovado','btn-aprovar-pedido'],['Reprovar','reprovado','btn-rejeitar-pedido']]){
-     const b=document.createElement('button');b.textContent=rotulo;b.className=classe;
-     b.onclick=()=>decidirLocal(p.id,status);acoes.append(b);
-   }
-   card.append(acoes);lista.append(card);
- }
-}
-function decidirLocal(id,status){
- if(!autorizado()){alert('Acesse a Área ADM para analisar cadastros.');return}
- const registros=ler(CHAVE_PEND);const i=registros.findIndex(p=>p.id===id&&p.status==='pendente');
- if(i<0){alert('Cadastro não encontrado ou já analisado.');return}
- const p={...registros[i],status,dataAnalise:new Date().toISOString()};
- if(status==='aprovado'){
-   const pub=ler(CHAVE_PUB);const n=pub.findIndex(x=>x.id===id);
-   if(n===-1)pub.push(p);else pub[n]=p;
-   try{gravar(CHAVE_PUB,pub)}catch(e){alert('Falha ao publicar: armazenamento cheio.');return}
- }
- registros[i]=p;
- try{gravar(CHAVE_PEND,registros)}catch(e){alert('Não foi possível registrar decisão.');return}
- mostrarPendentesLocais();atualizarVitrine();
- alert(status==='aprovado'?'Publicado automaticamente':'Cadastro reprovado');
-}
-window.oiaMostrarPendentesLocais=mostrarPendentesLocais;
-window.addEventListener('storage',e=>{if(e.key===CHAVE_PEND||e.key===CHAVE_PUB){mostrarPendentesLocais();atualizarVitrine()}});
-// Mantém vitrine e painel atualizados também quando o admin navega entre abas.
-setInterval(()=>{if(autorizado())mostrarPendentesLocais()},1200);
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',atualizarVitrine);else atualizarVitrine();
-})();
 </script>
 <script id="oia-fr-translate-fix">
 (function(){
@@ -5809,44 +5541,6 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 .oia-admin-apagar{background:#fee2e2;color:#b91c1c;border:1px solid #fca5a5;border-radius:9px;min-width:94px;min-height:40px;padding:8px 10px;cursor:pointer;flex-shrink:0;font-size:14px;font-weight:700;position:relative;z-index:2;touch-action:manipulation}
 .oia-admin-apagar:hover,.oia-admin-apagar:focus-visible{background:#b91c1c;color:white}
 </style>
-<script id="oia-admin-excluir-local">
-(function(){
-  'use strict';
-  const KEY='oiaEstabelecimentosExcluidos';
-  const LISTAS=['empresas','estabelecimentosPublicos','parceirosPendentes','parceirosReprovados','cadastros_pendentes','oiahospe_catalogo_aprovados_cache'];
-  const carregar=k=>{try {const v=JSON.parse(localStorage.getItem(k)||'[]');return Array.isArray(v)?v:[]}catch(e){return []}};
-  function excluir(id,nome){
-    id=String(id);
-    const texto='Deseja apagar "'+nome+'"?\nEssa ação não pode ser desfeita neste navegador.';
-    if(!window.confirm(texto))return false;
-    try {
-      const ids=new Set(carregar(KEY).map(String));ids.add(id);
-      localStorage.setItem(KEY,JSON.stringify([...ids]));
-      for(const k of LISTAS){
-        if(localStorage.getItem(k)==null)continue;
-        localStorage.setItem(k,JSON.stringify(carregar(k).filter(e=>e&&![e.id,e.empresaId,e.estabelecimentoId].some(v=>v!=null&&String(v)===id))));
-      }
-      // Altera a lista real usada para construir a vitrine.
-      if(typeof hoteis!=='undefined'&&Array.isArray(hoteis))hoteis=hoteis.filter(h=>String(h.id)!==id);
-      if(typeof adminPendentesAtuais!=='undefined'&&Array.isArray(adminPendentesAtuais))adminPendentesAtuais=adminPendentesAtuais.filter(h=>String(h.id)!==id);
-      const painel=document.getElementById('lista-pedidos-admin');
-      if(painel){for(const botao of painel.querySelectorAll('[data-oia-excluir-id]')){if(String(botao.dataset.oiaExcluirId)===id)botao.closest('.admin-modelo-item')?.remove();}}
-      if(typeof renderizarPendentesAdmin==='function'&&typeof adminPendentesAtuais!=='undefined')renderizarPendentesAdmin(adminPendentesAtuais);
-      if(typeof renderizarHoteis==='function')renderizarHoteis();
-      const mensagem=document.getElementById('oia-feedback-exclusao');
-      if(mensagem){mensagem.textContent='"'+nome+'" apagado deste navegador.';mensagem.style.display='block';}
-      else alert('Estabelecimento apagado!');
-    }catch(e){console.error('Erro ao excluir:',e);alert('Erro ao excluir: '+e.message)}
-    return false;
-  }
-  window.oiaExcluirDireto=function(botao,e){if(e){e.preventDefault();e.stopImmediatePropagation?.();}return excluir(botao.dataset.oiaExcluirId,botao.closest('.admin-modelo-item')?.querySelector('.admin-modelo-item-info b')?.textContent||'estabelecimento')};
-  // Captura o clique no próprio botão, mesmo quando a lista foi reconstruída.
-  document.addEventListener('click',function(e){
-    const b=e.target.closest?.('.oia-admin-apagar');if(!b)return;
-    e.preventDefault();e.stopImmediatePropagation();window.oiaExcluirDireto(b);
-  },true);
-})();
-</script>
 <style id="oia-modos-acessibilidade-acoes">
 body.tema-sensorial .hotel{background:#F9F8F3!important}
 body.tema-sensorial .hotel .btn-contato{background:#8FB393!important;color:white!important}
@@ -6035,76 +5729,41 @@ function confirmarAcessoExclusaoOia(event){
 #oia-admin-editor-caixa .acoes{display:flex;gap:8px;margin-top:16px}
 #oia-admin-editor-caixa .acoes button{flex:1;padding:12px;border-radius:8px;border:0;cursor:pointer}
 </style>
-<div id="oia-admin-editor-fundo" role="dialog" aria-modal="true" aria-label="Editar estabelecimento"><div id="oia-admin-editor-caixa"><h3>Editar estabelecimento</h3><form id="oia-admin-editor-form"><label>Nome<input name="nome" required></label><label>Endereço<input name="endereco"></label><label>WhatsApp<input name="whatsapp"></label><label>Preço<input name="preco"></label><label>Horário de funcionamento<input name="horario"></label><label>Descrição<textarea name="descricao"></textarea></label><div class="acoes"><button type="button" id="oia-admin-editar-cancelar">Cancelar</button><button type="submit" style="background:#14532d;color:#fff">Salvar alterações</button></div></form></div></div>
-<script id="oia-admin-editar-funcao">
-(function(){
- 'use strict';
- let selecionado=null;
- const fundo=document.getElementById('oia-admin-editor-fundo');
- const form=document.getElementById('oia-admin-editor-form');
- function autorizado(){return document.body.classList.contains('modo-admin') && (typeof perfilAtual==='undefined'||perfilAtual==='administrador'||perfilAtual==='admin-parceiro');}
- function fechar(){fundo.classList.remove('aberto');selecionado=null;}
- document.getElementById('oia-admin-editar-cancelar').addEventListener('click',fechar);
- fundo.addEventListener('click',function(e){if(e.target===fundo)fechar();});
- function abrir(id){
-  if(!autorizado()){alert('Entre na Área ADM para editar estabelecimentos.');return;}
-  const item=(Array.isArray(adminPendentesAtuais)?adminPendentesAtuais:[]).find(e=>String(e.id)===String(id));
-  if(!item){alert('Estabelecimento não encontrado.');return;}
-  const original=Array.isArray(hoteis)?hoteis.find(e=>String(e.id)===String(id)):null;
-  if(item._colecao==='html' && original){editarHotel(original.id);return;}
-  selecionado={id:String(id),colecao:item._colecao};
-  for(const campo of ['nome','endereco','whatsapp','preco','descricao'])form.elements[campo].value=item[campo]||'';
-  form.elements.horario.value=item.horarioFuncionamento||item.horario||'';
-  fundo.classList.add('aberto');
- }
- window.oiaAdminEditarEstabelecimento=abrir;
- form.addEventListener('submit',function(e){
-  e.preventDefault();
-  if(!autorizado()||!selecionado)return;
-  const dados={};for(const campo of ['nome','endereco','whatsapp','preco','descricao'])dados[campo]=form.elements[campo].value.trim();
-  dados.horarioFuncionamento=form.elements.horario.value.trim();
-  if(!dados.nome){alert('Informe o nome do estabelecimento.');return;}
-  if(selecionado.colecao==='local'){
-   try{
-    const lista=JSON.parse(localStorage.getItem('estabelecimentosPublicos')||'[]');
-    if(!Array.isArray(lista))throw Error('Lista de cadastros inválida');
-    const indice=lista.findIndex(x=>String(x.id)===selecionado.id);
-    if(indice<0)throw Error('Estabelecimento não encontrado');
-    Object.assign(lista[indice],dados);
-    localStorage.setItem('estabelecimentosPublicos',JSON.stringify(lista));
-    const correspondente=Array.isArray(hoteis)?hoteis.find(x=>String(x.id)===selecionado.id):null;
-    if(correspondente){Object.assign(correspondente,dados);if(typeof salvarHoteis==='function')salvarHoteis();}
-   }catch(erro){alert('Não foi possível salvar: '+erro.message);return;}
-  }else{alert('Este cadastro não está disponível para edição local.');return;}
-  fechar();
-  if(typeof renderizarHoteis==='function')renderizarHoteis();
-  if(typeof carregarPedidosAdmin==='function')carregarPedidosAdmin();
- });
- function instalarBotoes(){
-  if(!autorizado())return;
+
+<script>
+window.oiaAdminEditarEstabelecimento=async function(id){
+  try{await oiaAdminBackend();editarHotel(id);}
+  catch(e){alert(mensagemErroFirebase(e));}
+};
+document.addEventListener('click',e=>{
+  const b=e.target.closest?.('[data-oia-excluir-id]');
+  if(!b)return;
+  e.preventDefault();e.stopPropagation();
+  oiaExcluirOnline(b.dataset.oiaExcluirId);
+});
+const oiaRenderListaBase=renderizarPendentesAdmin;
+renderizarPendentesAdmin=function(...args){
+  const r=oiaRenderListaBase.apply(this,args);
   document.querySelectorAll('#lista-pedidos-admin .admin-modelo-item').forEach(card=>{
-   if(card.querySelector('.oia-admin-editar'))return;
-   const excluir=card.querySelector('[data-oia-excluir-id]');
-   const id=excluir?.getAttribute('data-oia-excluir-id');
-   const acoes=card.querySelector('.admin-modelo-acoes');
-   if(!id||!acoes)return;
-   const b=document.createElement('button');b.type='button';b.className='oia-admin-editar';b.textContent='✏️ Editar';
-   b.addEventListener('click',function(ev){ev.preventDefault();ev.stopPropagation();abrir(id);});
-   acoes.insertBefore(b,excluir);
+    const excluir=card.querySelector('[data-oia-excluir-id]'),acoes=card.querySelector('.admin-modelo-acoes');
+    if(!excluir||!acoes)return;
+    const id=excluir.dataset.oiaExcluirId,item=adminPendentesAtuais.find(e=>String(e.id)===id);
+    if(item?.status==='arquivado'){excluir.remove();const restaurar=document.createElement('button');restaurar.className='oia-admin-editar';restaurar.textContent='Restaurar';restaurar.onclick=()=>{if(confirm('Publicar novamente este cadastro?'))alterarStatusEstabelecimento(id,'aprovado');};acoes.append(restaurar);}
+    const b=document.createElement('button');b.className='oia-admin-editar';b.type='button';b.textContent='Editar';b.onclick=()=>oiaAdminEditarEstabelecimento(id);acoes.prepend(b);
   });
-  const detalhe=document.querySelector('#admin-oia-detalhe-view .admin-oia-actions');
-  if(detalhe && !detalhe.querySelector('.oia-admin-editar') && typeof adminPendenteSelecionadoId!=='undefined'){
-   const b=document.createElement('button');b.type='button';b.className='oia-admin-editar';b.textContent='✏️ Editar estabelecimento';
-   b.addEventListener('click',()=>abrir(adminPendenteSelecionadoId));detalhe.prepend(b);
-  }
- }
- const renderLista=window.renderizarPendentesAdmin;
- if(typeof renderLista==='function')window.renderizarPendentesAdmin=function(...args){const r=renderLista.apply(this,args);instalarBotoes();return r;};
- const renderDetalhe=window.renderizarDetalhePendenteAdmin;
- if(typeof renderDetalhe==='function')window.renderizarDetalhePendenteAdmin=function(...args){const r=renderDetalhe.apply(this,args);instalarBotoes();return r;};
- const salvarOriginal=window.salvarEdicaoModal;
- if(typeof salvarOriginal==='function')window.salvarEdicaoModal=function(...args){const r=salvarOriginal.apply(this,args);if(autorizado() && typeof carregarPedidosAdmin==='function')carregarPedidosAdmin();return r;};
- instalarBotoes();
-})();
+  return r;
+};
+const oiaRenderDetalheBase=renderizarDetalhePendenteAdmin;
+renderizarDetalhePendenteAdmin=function(...args){
+  const r=oiaRenderDetalheBase.apply(this,args);
+  const a=document.querySelector('#admin-oia-detalhe-view .admin-oia-actions');
+  if(a){const b=document.createElement('button');b.type='button';b.className='oia-admin-editar';b.textContent='Editar estabelecimento';b.onclick=()=>oiaAdminEditarEstabelecimento(adminPendenteSelecionadoId);a.prepend(b);}
+  return r;
+};
+// Não permite que um módulo de demonstração em lote simule publicação real.
+window.oiaLoteAbrir=function(){alert('Use Cadastrar Empresa no painel administrativo ou Quero ser parceiro. O modo em lote antigo não gravava no Firebase.');};
+window.addEventListener('online',()=>carregarEmpresasAprovadas());
+window.addEventListener('pagehide',()=>{if(oiaPublicoParar)oiaPublicoParar();oiaPublicoParar=null;oiaPararAdmin();});
+window.addEventListener('pageshow',e=>{if(e.persisted){carregarEmpresasAprovadas();if(rotaAtual()==='/admin')carregarPedidosAdmin();}});
 </script>
 </body></html>
