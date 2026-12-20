@@ -1326,7 +1326,150 @@ a.oia-link-exclusao,a[href="oiahospe-exclusao-de-conta.html"]{display:block!impo
 a[href="oiahospe-exclusao-de-conta.html"]:focus-visible{outline:3px solid #257be4;outline-offset:3px}
 .oia-exclusao-url{display:block;overflow-wrap:anywhere;font-size:12px;color:#315c48;margin:0 0 14px}
 #menu-lateral a[href="oiahospe-exclusao-de-conta.html"]{font-size:15px;text-align:left}
-</style></head><body><div id="oia-erro-inicializacao" style="display:none;position:fixed;inset:0;z-index:999999;background:#fff;padding:24px;font-family:Arial,sans-serif;color:#222;overflow:auto"><h2 style="color:#17462c">OiaHospe</h2><p data-fr-static="Não foi possível iniciar o aplicativo." id="oia-erro-inicializacao-texto">Não foi possível iniciar o aplicativo.</p><button data-fr-static="Tentar novamente" onclick="location.reload()" style="padding:12px 16px;border:0;border-radius:10px;background:#17462c;color:#fff;font-weight:bold">Tentar novamente</button></div><header style="background:#1e4d2b;color:#fff;padding:12px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:100"><button aria-label="Abrir menu" id="menu-btn" onclick="abrirMenu()" style="background:none;border:none;color:#fff;font-size:22px;cursor:pointer;padding:0">☰</button><div style="display:flex;align-items:center;gap:8px;min-width:0"><b>OiaHospe</b><select aria-label="Idioma / Langue" id="seletor-idioma" onchange="mudarIdiomaApp(this.value)" style="border-radius:6px;padding:3px 6px;font-size:12px"><option value="pt-BR">PT</option><option value="fr-GF-local">FR</option></select><span id="info-perfil" style="font-size:12px"></span><button data-fr-static="Sair" id="btn-sair" onclick="sair()" style="display:none;background:#ff3b30;color:#fff;border:none;padding:6px 12px;border-radius:8px;font-size:12px;font-weight:bold;cursor:pointer;margin-left:4px;white-space:nowrap">Sair</button></div></header><div id="overlay-menu" onclick="fecharMenu()"></div><div id="menu-lateral"><span aria-label="Fechar menu" id="fechar-menu" onclick="fecharMenu()">✕</span><h3 data-i18n="areaRestrita">Área Restrita</h3><div class="oia-menu-admin"><p class="menu-info-label" data-fr-static="ACESSO ADMINISTRATIVO" style="margin-top:12px">ACESSO ADMINISTRATIVO</p><button class="btn-admin" data-i18n="administrador" onclick="abrirLoginAdminFirebase()">Administrador</button><div class="login-admin-menu" id="login-admin-menu" style="display:none;"><input type="email" autocomplete="username" id="input-email-admin" placeholder="E-mail do administrador" aria-label="E-mail do administrador"/><input autocomplete="current-password" id="input-senha-admin" onkeydown="if(event.key==='Enter') entrarAdminMenu()" placeholder="Digite a senha" type="password"/><button class="btn-admin-entrar" data-fr-static="Entrar" id="btn-entrar-admin-menu" onclick="entrarAdminMenu()">Entrar</button><button type="button" class="btn-admin-entrar" onclick="oiaRecuperarSenhaAdmin()">Esqueci minha senha</button><p aria-live="polite" class="erro-admin-menu" id="erro-admin-menu"></p></div></div><nav aria-label="Menu do OiaHospe" class="oia-perfil-menu" id="oia-menu-perfil"><button data-i18n="queroSerParceiro" onclick="abrirCadastroParceiroPublico()" type="button">Quero ser parceiro</button><button data-i18n="contatarSuporteMenu" onclick="contatarSuporteWhatsApp()" type="button">Contatar suporte</button><p class="menu-info-label" data-i18n="infoGeraisLabel">INFORMAÇÕES GERAIS</p><button data-i18n="menuPoliticaPrivacidade" onclick="abrirPoliticaPrivacidade()" type="button">Política de Privacidade</button><button data-i18n="menuTermosUso" onclick="abrirTermosUso()" type="button">Termos de Uso</button><a href="https://oiahospesite.netlify.app/politica.html"
+</style>
+<style id="oia-responsividade-v2">
+  /* Larguras fluidas: corrigem a causa do transbordamento, sem ocultar texto
+     nem bloquear o zoom. A galeria de fotos mantém a sua rolagem própria. */
+  body {
+    overflow-wrap: break-word;
+    overflow-wrap: anywhere;
+  }
+  body .container,
+  body #lista-hoteis,
+  body .hotel,
+  body .hotel .conteudo,
+  body #pagina-detalhes,
+  body #detalhes-miniaturas,
+  body #area-parceiro-app,
+  body .area-parceiro-shell,
+  body .parceiro-tela,
+  body .admin-modelo-card,
+  body .admin-oia-detalhe-card,
+  body .oia-lote-box {
+    min-width: 0;
+    max-width: 100%;
+  }
+  /* Conserva os limites originais das áreas centrais em telas grandes. */
+  body .container { max-width: 900px; }
+  body .hotel-card-integrado { max-width: 560px; }
+  body .oia-lote-box { max-width: 800px; }
+
+  body img, body video, body canvas, body svg { max-width: 100%; }
+  body input, body select, body textarea, body button { max-width: 100%; }
+  body fieldset { min-width: 0; max-width: 100%; }
+  body button, body .btn, body .tag-comodidade, body .dash-status {
+    overflow-wrap: break-word;
+    overflow-wrap: anywhere;
+  }
+  body .btn, body .tag-comodidade, body .dash-status,
+  body .admin-modelo-topo-direita b, body .admin-modelo-sair {
+    white-space: normal;
+  }
+  body .tag-comodidade, body .dash-status { max-width: 100%; }
+  body .lista-hoteis {
+    grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+  }
+  body .grid-analytics {
+    grid-template-columns: repeat(auto-fit, minmax(min(140px, 100%), 1fr));
+  }
+  body .admin-oia-fotos {
+    grid-template-columns: repeat(auto-fit, minmax(min(130px, 100%), 1fr));
+  }
+  body .editor-fotos-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  body .foto-editor-item, body .card-analytics, body .parceiro-painel-card { min-width: 0; }
+  body .campo-senha-wrap, body .parceiro-campo, body #input-imagem,
+  body #cad-fotos-parceiro, body .oia-lote-modal-box { min-width: 0; }
+  body #menu-lateral { max-width: calc(100% - 12px); }
+  body .menu-acess {
+    max-width: calc(100% - 40px);
+    max-height: calc(100vh - 104px);
+    max-height: calc(100dvh - 104px);
+    overflow-y: auto;
+  }
+  body #detalhes-miniaturas { width: 100%; overflow-x: auto; }
+
+  @media (max-width: 600px) {
+    /* As barras principais e abas adaptam a disposição à largura disponível. */
+    body > header {
+      flex-wrap: wrap;
+    }
+    body > header > #menu-btn { flex: 0 0 auto; }
+    body > header > div {
+      flex: 1 1 0;
+      min-width: 0;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+    body > header > div > b { min-width: 0; }
+    body > header #seletor-idioma { flex: 0 0 auto; }
+    body > header #btn-sair {
+      white-space: normal !important;
+      flex: 0 1 auto;
+      min-width: 0;
+    }
+    body .admin-modelo-topo, body .admin-modelo-topo-direita,
+    body .area-parceiro-topo, body .parceiro-abas,
+    body .dash-topo, body .parceiro-painel-linha,
+    body .pedido-admin-acoes, body .admin-estabelecimento-acoes,
+    body .admin-modelo-acoes, body .admin-oia-actions,
+    body .modal-acoes, body .oia-fb-pendente .acoes,
+    body #oia-admin-editor-caixa .acoes,
+    body .prato-acoes, body .oia-lote-header,
+    body .oia-av-topo, body .estrelas-avaliacao,
+    body #menu-lateral .oia-menu-idiomas {
+      flex-wrap: wrap;
+    }
+    body .admin-oia-tabs { flex-wrap: wrap; overflow-x: visible; }
+    body .admin-oia-tabs .admin-oia-tab { flex: 1 1 85px; min-width: 0; }
+    body .abas-categoria .aba-btn { flex: 1 1 100px; min-width: 0; }
+    body .parceiro-dashboard-menu { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    body .parceiro-abas button, body .modal-acoes button,
+    body .pedido-admin-acoes button, body .admin-estabelecimento-acoes button,
+    body .admin-modelo-acoes button, body .oia-fb-pendente .acoes button,
+    body #oia-admin-editor-caixa .acoes button {
+      flex: 1 1 100px;
+      min-width: 0;
+      white-space: normal;
+    }
+    body .parceiro-opcao > span, body .parceiro-termos > label,
+    body .parceiro-termos > span, body #aceite-publicacao-wrap > label,
+    body .detalhe-comodidade-botao span:first-child,
+    body .opcao-comodidade-editor > span, body .prato-info,
+    body .meu-estabelecimento-info, body .admin-modelo-item-info {
+      min-width: 0;
+    }
+    body .parceiro-opcao input[type="checkbox"],
+    body .parceiro-opcao input[type="radio"],
+    body .opcao-comodidade-editor input { flex-shrink: 0; }
+    body .btn { min-width: 0; max-width: 100%; white-space: normal; min-height: 44px; }
+    body .hotel-card-integrado { width: 100%; }
+    body.tema-foco .hotel {
+      margin: 8px 0;
+      padding: 10px;
+    }
+    body .detalhe-comodidade-texto.aberta {
+      max-height: none;
+    }
+  }
+  @media (max-width: 380px) {
+    body .container { padding: 12px; }
+    body .lista-hoteis { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+    body .hotel-card-integrado .conteudo { padding: 14px; }
+    body .hotel-card-integrado .acoes-hotel { padding: 0 14px 14px; }
+    body .btn { padding: 10px 12px; }
+    body #area-parceiro-app { padding-left: 10px; padding-right: 10px; }
+    body .area-parceiro-shell { padding-left: 14px; padding-right: 14px; }
+    body .parceiro-dashboard-menu, body .grid-analytics,
+    body .parceiro-painel-resumo { grid-template-columns: minmax(0, 1fr); }
+    body .prato-card, body .meu-estabelecimento-card { flex-wrap: wrap; }
+    body .prato-info, body .meu-estabelecimento-info { flex: 1 1 120px; }
+    body .avaliacao-detalhes .estrela-avaliacao {
+      font-size: 30px;
+    }
+    body .oia-av-minha .estrela-avaliacao { font-size: 29px; }
+  }
+</style>
+</head><body><div id="oia-erro-inicializacao" style="display:none;position:fixed;inset:0;z-index:999999;background:#fff;padding:24px;font-family:Arial,sans-serif;color:#222;overflow:auto"><h2 style="color:#17462c">OiaHospe</h2><p data-fr-static="Não foi possível iniciar o aplicativo." id="oia-erro-inicializacao-texto">Não foi possível iniciar o aplicativo.</p><button data-fr-static="Tentar novamente" onclick="location.reload()" style="padding:12px 16px;border:0;border-radius:10px;background:#17462c;color:#fff;font-weight:bold">Tentar novamente</button></div><header style="background:#1e4d2b;color:#fff;padding:12px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:100"><button aria-label="Abrir menu" id="menu-btn" onclick="abrirMenu()" style="background:none;border:none;color:#fff;font-size:22px;cursor:pointer;padding:0">☰</button><div style="display:flex;align-items:center;gap:8px;min-width:0"><b>OiaHospe</b><select aria-label="Idioma / Langue" id="seletor-idioma" onchange="mudarIdiomaApp(this.value)" style="border-radius:6px;padding:3px 6px;font-size:12px"><option value="pt-BR">PT</option><option value="fr-GF-local">FR</option></select><span id="info-perfil" style="font-size:12px"></span><button data-fr-static="Sair" id="btn-sair" onclick="sair()" style="display:none;background:#ff3b30;color:#fff;border:none;padding:6px 12px;border-radius:8px;font-size:12px;font-weight:bold;cursor:pointer;margin-left:4px;white-space:nowrap">Sair</button></div></header><div id="overlay-menu" onclick="fecharMenu()"></div><div id="menu-lateral"><span aria-label="Fechar menu" id="fechar-menu" onclick="fecharMenu()">✕</span><h3 data-i18n="areaRestrita">Área Restrita</h3><div class="oia-menu-admin"><p class="menu-info-label" data-fr-static="ACESSO ADMINISTRATIVO" style="margin-top:12px">ACESSO ADMINISTRATIVO</p><button class="btn-admin" data-i18n="administrador" onclick="abrirLoginAdminFirebase()">Administrador</button><div class="login-admin-menu" id="login-admin-menu" style="display:none;"><input type="email" autocomplete="username" id="input-email-admin" placeholder="E-mail do administrador" aria-label="E-mail do administrador"/><input autocomplete="current-password" id="input-senha-admin" onkeydown="if(event.key==='Enter') entrarAdminMenu()" placeholder="Digite a senha" type="password"/><button class="btn-admin-entrar" data-fr-static="Entrar" id="btn-entrar-admin-menu" onclick="entrarAdminMenu()">Entrar</button><button type="button" class="btn-admin-entrar" onclick="oiaRecuperarSenhaAdmin()">Esqueci minha senha</button><p aria-live="polite" class="erro-admin-menu" id="erro-admin-menu"></p></div></div><nav aria-label="Menu do OiaHospe" class="oia-perfil-menu" id="oia-menu-perfil"><button data-i18n="queroSerParceiro" onclick="abrirCadastroParceiroPublico()" type="button">Quero ser parceiro</button><button data-i18n="contatarSuporteMenu" onclick="contatarSuporteWhatsApp()" type="button">Contatar suporte</button><p class="menu-info-label" data-i18n="infoGeraisLabel">INFORMAÇÕES GERAIS</p><button data-i18n="menuPoliticaPrivacidade" onclick="abrirPoliticaPrivacidade()" type="button">Política de Privacidade</button><button data-i18n="menuTermosUso" onclick="abrirTermosUso()" type="button">Termos de Uso</button><a href="https://oiahospesite.netlify.app/politica.html"
    target="_blank"
    rel="noopener noreferrer"
    onclick="window.open('https://oiahospesite.netlify.app/politica.html','_blank'); return false;"
